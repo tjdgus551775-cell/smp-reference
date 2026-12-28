@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex,nofollow">
+<title>국내 SMP 비포·애프터 레퍼런스</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#fff;--ink:#1f1a1c;--soft:#6a5f63;--line:#e6dfe1;--deep:#2b1f26;--skin:#f0c9b4;--hot:#d6336c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Malgun Gothic",sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto;padding:0 20px}
+header{background:var(--skin)}
+header .in{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;padding-block:36px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12;margin:0 0 14px;word-break:keep-all}
+header p{margin:0;max-width:34em;word-break:keep-all}
+header p+p{margin-top:8px}
+canvas{width:100%;aspect-ratio:8/5;display:block}
+h2{font-size:26px;line-height:1.25;margin:0 0 6px}
+section{padding:36px 0 44px}
+section+section{border-top:1px solid var(--line)}
+.lead{margin:0 0 22px;color:var(--soft);max-width:46em;word-break:keep-all}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+a{color:inherit;text-underline-offset:3px}
+a:hover{color:var(--hot)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.scroll{overflow-x:auto}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend{padding:0;margin:0 0 8px;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 14px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--deep)}
+button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+button:disabled{opacity:.4;cursor:default;border-color:var(--line)}
+button span{font-variant-numeric:tabular-nums;opacity:.7;margin-left:4px}
+.shape button{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px}
+.shape svg{width:32px;height:40px;flex:none}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-block:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;margin:6px 0 18px}
+.bar p{margin:0;font-weight:600}
+.bar button{padding:6px 12px;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:28px 24px}
+.card iframe{width:100%;height:530px;border:1px solid var(--line);border-radius:6px;background:#f6f3f4;display:block}
+.card h3{margin:12px 0 2px;font-size:17px;word-break:keep-all}
+.nums{margin:0;font-weight:600;color:var(--hot);font-variant-numeric:tabular-nums}
+.card p{margin:4px 0 0;font-size:15px;word-break:keep-all}
+.card .nums{margin:0}
+#more{display:block;margin:32px auto 0;padding:12px 28px;background:var(--deep);border-color:var(--deep);color:#fff}
+[hidden]{display:none!important}
+footer{background:var(--deep);color:#fff;padding:32px 0;font-size:15px}
+footer p{margin:0 0 8px;max-width:52em;word-break:keep-all}
+#acc td:last-child{min-width:15em;word-break:keep-all}th:last-child,#acc td:last-child{padding-left:16px}
+@media(max-width:760px){header .in{grid-template-columns:1fr;gap:16px;padding-block:24px}th,td{font-size:14px}.opts{gap:6px}button{padding:8px 11px;font-size:15px}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div>
+    <h1>국내 SMP 비포·애프터 레퍼런스</h1>
+    <p>국내 두피문신·헤어라인 인스타그램 계정 72곳에서 비포·애프터 게시물 220개를 모았습니다. 아래에서 구도와 부위를 누르면 해당하는 것만 남습니다.</p>
+    <p>숫자는 2026년 12월 27~28일, 로그인하지 않은 화면에서 확인한 값입니다. 좋아요가 적혀 있지 않으면 숨겨져 있거나 0인 게시물입니다.</p>
+  </div>
+  <canvas id="dots" role="img" aria-label="왼쪽은 점이 성기고 오른쪽은 촘촘한 정수리 그림"></canvas>
+</div></header>
+
+<main class="in">
+<section>
+  <div id="pick"></div>
+  <div class="bar"><p id="count" aria-live="polite"></p><button type="button" id="reset">조건 지우기</button></div>
+  <p class="lead" id="lead"></p>
+  <div class="cards" id="cards"></div>
+  <button type="button" id="more"></button>
+</section>
+<section>
+  <h2>참고할 계정 76곳</h2>
+  <p class="lead">팔로워가 많은 순서입니다. 조회수 중앙값은 릴스 탭에서 먼저 보이는 11~16개로 계산했고, 최고 조회수에는 인기 페이지에서 본 예전 게시물도 들어 있습니다. 광고로 늘어난 조회수인지는 화면만으로 알 수 없습니다. ‘안 보임’은 조회수가 화면에 나오지 않는 계정, ‘–’는 사진만 보고 골라 조회수를 따로 재지 않은 계정입니다. 모은 게시물이 0인 4곳은 계정 운영 방식만 참고하세요.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>계정</th><th>지역</th><th class="n">팔로워</th><th class="n">모은 게시물</th><th class="n">조회수 중앙값</th><th class="n">최고 조회수</th><th>참고할 점</th></tr></thead>
+    <tbody id="acc"></tbody>
+  </table></div>
+</section>
+</main>
+
+<footer><div class="in">
+  <p>사진과 영상은 각 계정의 원본 게시물을 Instagram 임베드로 불러온 것입니다. 구도와 촬영 방식만 참고하고, 피드에는 직접 시술하고 동의받은 사진을 쓰세요.</p>
+  <p>화면이 비어 있으면 인터넷 연결이나 추적 차단 설정을 확인하거나, 제목을 눌러 인스타그램에서 여세요.</p>
+</div></footer>
+
+<script>
+{
+// [계정, 형식, 코드, 구도, 부위, 특징, 제목, 숫자, 설명]
+const posts=[
+["lecheum_smp","p","CMCK356sg1B","L","g","bcy","종이 질감 배경에 사진 두 장","좋아요 42 · 댓글 1 · 2021년 3월","참고 이미지와 가장 비슷합니다. 위에 부위와 회차, 아래에 상호를 두고 네 변에 작은 영문을 넣었습니다."],
+["soom__smp","p","Dg9ny5TmFsS","T","g","bc","흰 여백에 상호만 넣은 카드","좋아요 97 · 2026년 12월","사진 크기를 똑같이 자르고 바깥 여백을 넉넉히 뒀습니다. 가장 따라 하기 쉽습니다."],
+["tonde.studio","p","DhNKEVtGPSU","T","g","bcy","여성 가르마, BEFORE·AFTER 틀","좋아요 353 · 댓글 9 · 2026년 12월","왼쪽 위에 제목과 두 줄 설명, 오른쪽 아래에 세로 로고를 둡니다. 배경은 연한 회색으로 고정했습니다."],
+["roel_smp","p","DhPwqhzofC0","L","h","bc","여성 헤어라인 4회차 카드","댓글 5 · 2026년 12월","베이지 배경, 큰 상호, 안대. 이 세 가지를 모든 게시물에 똑같이 써서 피드가 한 세트로 보입니다."],
+["oic.smp","p","Dg6WcLdxSTN","L","g","bc","흰 여백에 사진 두 장, 작은 영문","좋아요 16 · 2026년 12월","배경을 지운 두 사진 아래에 작은 설명만 둡니다. 여백이 절반이라 잡지처럼 보입니다."],
+["truedot_studio","p","DgXeTUeHZKS","L","g","bcy","회색 배경과 둥근 로고, 여성 가르마","2026년 11월","로고는 위 가운데, 상담 안내는 맨 아래 한 줄입니다. 얼굴은 흐리게 처리했습니다."],
+["onyu.smp","p","DgxkbjHDjUK","L","g","bc","가르마 근접 사진 두 장, 3차 시술 후","2026년 12월","베이지 바탕에 세리프 글자만 씁니다. 머리 전체가 아니라 가르마 줄만 크게 잘랐습니다."],
+["thescalp_coco","p","DhcpOV5NKgc","T","m","bc","세로 상호와 위아래 사진","좋아요 15 · 2026년 12월","왼쪽에 상호를 세로로 크게 쓰고, BEFORE는 검정, AFTER는 빨강 글자표입니다."],
+["re.forest_smp","p","DgFE2Q5FE75","L","g","bcy","고객 말 한 줄을 제목으로 쓴 카드","좋아요 22 · 댓글 3 · 2026년 11월","가르마가 벌어져 고민이던 고객입니다. 회색 배경에 비스듬한 뒷모습 두 장을 놓았습니다."],
+["neul.chaeum_smp","p","DJ0NhV_hcYJ","L","m","bc","‘남자정수리’ Before·After 글자표","2025년 5월","부위 이름 하나와 둥근 글자표 두 개뿐이라 작은 화면에서도 읽힙니다."],
+["jacobs_smp","p","DdDdEJlzT9K","M","g","bc","시술 전, 1회, 2회를 세 칸으로","2026년 9월","위아래 자주색 띠 안에 부위와 회차를 적었습니다."],
+["j_flit_smp","p","DhNWQHUKl_A","L","g","bc","베이지 배경 여성 가르마 카드","2026년 12월","수강생 실습 작품이라고 카드에 밝혔습니다. 얼굴은 흐리게 처리했습니다."],
+["sichimi_smp","p","DhP4EjcHz89","L","m","bc","큰 제목 아래 남성 뒷모습 두 장","좋아요 21 · 2026년 12월","‘나보다 남들이 많이 보는 뒷모습’이라는 질문이 제목입니다. 정보 글처럼 읽힙니다."],
+["more.black_","p","DbU_ZxDGkUR","S","g","bcy","시술 후 크게, 시술 전은 아래 모서리","댓글 4 · 2026년 7월","상반신까지 보여 주고 제목은 왼쪽 위에 두 줄로 넣었습니다."],
+["roel_smp","p","DhPOR90IY5m","L","g","bc","여성 가르마 5회차, 같은 틀","2026년 12월","앞 카드와 사진만 다릅니다. 부위와 회차는 상호 아래 작은 글자표에 넣었습니다."],
+["oic.smp","p","DhOq1B1S8Go","L","g","bc","가르마 확대 두 장, 흰 여백 카드","좋아요 10 · 2026년 12월","네모 사진 두 장과 짧은 글뿐이라 따라 만들기 쉽습니다."],
+["truedot_studio","p","DgSUsEDHTmb","L","m","bc","같은 틀의 남성 뒷가르마","2026년 11월","배경색과 로고 자리가 여성 카드와 똑같습니다."],
+["roel_smp","p","DgSNeEpITcE","L","mx","bc","다른 숍 잔흔 커버 3회차, 같은 틀","댓글 3 · 2026년 11월","뒤통수 두 장을 아래쪽에 크게 놓았습니다."],
+["lecheum_smp","p","Ci4yUy2psZI","L","g","c","before, 회차, after를 한 줄로","2022년 9월","글자 세 개를 같은 높이에 맞추고 로고는 아래 가운데에 흰색으로 얹었습니다."],
+["lecheum_smp","p","CjH8eR2p3jO","L","m","c","뒤통수 두 장과 부위 이름표","댓글 1 · 2022년 9월","머리 크기와 높이를 똑같이 맞췄습니다. 글자색을 옅은 분홍 갈색 하나로만 썼습니다."],
+["soom__smp","p","Dg9n4InmDiA","L","g","c","배경을 지우고 두 사람처럼 겹친 카드","좋아요 101 · 2026년 12월","상호 아래에 고객 후기 한 줄을 넣고 중요한 말만 굵게 했습니다."],
+["soom__smp","p","DgrPaIoGKzr","L","g","cyt","1년 7개월 뒤, 같은 틀","좋아요 96 · 댓글 1 · 2026년 12월","@soom__smp의 다른 카드와 틀이 같고 문장과 사진만 다릅니다. 틀 하나를 돌려 쓰는 예시로 보세요."],
+["tami_scalp","p","DDlDb1_Sk-c","L","g","c","둥근 글자표와 가운데 로고","좋아요 16 · 2024년 12월","글자표가 커서 작은 화면에서도 잘 읽힙니다. 두 사진의 밝기를 똑같이 맞추면 더 좋습니다."],
+["gon.scalp_artmake","p","C97zuXfTkZC","T","hn","c","남색 테두리와 큰 상호","2024년 7월","BEFORE, AFTER, 회차 글자표를 모두 테두리와 같은 남색으로 맞췄습니다."],
+["melbus","p","CrA6Uc_vcvU","T","g","c","두 사진 사이의 옅은 로고","댓글 4 · 2023년 4월","배경을 지운 가르마 두 장 사이에 연보라 로고를 넣어 경계로 썼습니다."],
+["modenri_artmake","p","Dd8VtDqPgKB","T","h","c","이마선 두 장과 가운데 상호","2026년 10월","사진을 화면 가득 채우고 경계에 검은 상호만 크게 얹었습니다."],
+["siall_smp","p","DV0V3aNic8V","T","x","c","좁은 부위를 확대한 원","댓글 1 · 2026년 3월","전체 모습과 확대 사진을 한 장에 같이 보여줍니다. 작은 부위를 시술했을 때 좋습니다."],
+["dark_vivid_","p","DcnXoXPB39i","T","g","cy","배경을 지운 가르마 전·후 틀","2026년 8월","흰 배경에 인물만 남기고 전, 후 글자만 빨갛게 넣었습니다. 사진 피드용 틀로 쓰기 쉽습니다."],
+["tonde.studio","p","DhcsfTSGCSo","T","m","c","남성 정수리, 같은 틀","좋아요 137 · 댓글 6 · 2026년 12월","@tonde.studio 가르마 카드와 틀이 같아 나란히 보면 통일감이 보입니다. 올린 지 3시간 된 시점의 숫자입니다."],
+["avenew_smp","p","DhOIGLEkkcZ","M","g","c","시술 전부터 3회차까지 4분할","댓글 4 · 2026년 12월","회차마다 얼마나 채워지는지 한 장에 보여줍니다. 흰 배경에 짧은 글자만 넣었습니다."],
+["cha.oreum_academy","p","Dg7g52uHXLW","T","g","c","누운 자세 가르마, 옆 여백 틀","댓글 3 · 2026년 12월","사진 오른쪽에 베이지 여백을 두고 상호를 반복해 넣었습니다."],
+["darom.smp","p","DhFWEoCEfpF","T","g","c","여성 가르마, 로고 틀","2026년 12월","베이지 배경에 로고만 얹은 가장 단순한 틀입니다."],
+["tonde.studio","reel","DaSIsTZsQfF","L","m","c","남성 뒤통수 가르마","조회 6.1만 · 좋아요 206 · 댓글 16 · 2026년 7월","벽을 배경으로 같은 거리에서 찍고, 표지 아래에 제목 한 줄을 넣었습니다."],
+["tonde.studio","reel","DcoBapmMmrW","L","m","c","남성 정수리, 고개 숙인 정면","조회 2.1만 · 좋아요 179 · 댓글 15 · 2026년 8월","마스크와 흐림 처리로 얼굴을 가렸습니다."],
+["tonde.studio","reel","DerMpvys66Q","L","m","c","남성 정수리, 흑채 고민","조회 2.7만 · 좋아요 169 · 댓글 18 · 2026년 10월","흑채를 뿌리는 번거로움을 질문으로 바꿔 표지에 넣었습니다."],
+["truedot_studio","p","DgKirSIHVgF","L","h","cy","얼굴을 드러낸 여성 헤어라인","2026년 11월","머리를 묶은 모습으로 이마선을 보여 줍니다."],
+["truedot_studio","p","DeGIM5Lncti","L","h","cy","여성 옆 이마선, 2회차 진행 중","2026년 10월","아직 진행 중이라고 캡션에 밝혔습니다. 옆모습은 M자 변화를 보여 주기 좋습니다."],
+["truedot_studio","p","DeLTYU2nW7n","L","g","cy","긴 머리 여성 가르마, 같은 틀","2026년 10월",""],
+["oic.smp","p","DgtgSN0Bp5r","T","g","c","위아래 사진과 가운데 정렬 영문","2026년 12월",""],
+["oic.smp","p","DgWOQV7yW6s","T","g","c","가르마 1회차, 같은 틀","좋아요 22 · 2026년 11월","1회차 결과라고 솔직하게 적었습니다."],
+["onyu.smp","p","DgxkHyijn5z","S","g","c","시술 후 크게, 왼쪽 아래 시술 전","2026년 12월","1차 시술 직후라고 밝혔습니다. 영문 제목은 왼쪽에 작게 뒀습니다."],
+["onyu.smp","p","Dgga83ZJC4O","S","g","c","같은 틀, 고개 숙인 가르마","2026년 12월",""],
+["thescalp_coco","p","DhXJmYFtP2j","T","gm","c","세로 상호와 위아래 사진, 옆 각도","좋아요 13 · 2026년 12월","앞의 @thescalp_coco 카드와 틀이 같고 각도만 다릅니다."],
+["thescalp_coco","p","DhW9fNRNDUW","L","gm","c","상호가 적힌 종이로 얼굴을 가린 카드","좋아요 13 · 2026년 12월","얼굴 가림판에 상호를 넣어 로고 역할까지 합니다. 오른쪽 아래에 근접 사진을 붙였습니다."],
+["thescalp_coco","p","DhPqDzaNBxP","L","g","cy","얼굴까지 보이는 젊은 여성 가르마","좋아요 16 · 2026년 12월","몽골에서 온 고객입니다. 정면 두 장과 작은 옆모습 두 장을 함께 씁니다."],
+["re.forest_smp","p","DhCF7nVlB-L","T","m","c","남성 뒷모습, 고객 말 한 줄","좋아요 42 · 댓글 12 · 2026년 12월","택배 일을 하는 고객의 생활까지 캡션에 적어 사연처럼 읽힙니다."],
+["re.forest_smp","p","DgMRYPQlG85","T","h","c","헤어라인 위아래, 고객 말 한 줄","좋아요 40 · 댓글 14 · 2026년 11월","머리띠로 앞머리를 똑같이 넘겨 조건을 맞췄습니다."],
+["j_flit_smp","p","DhNWbFfql5b","L","g","c","베이지 배경 여성 정수리 카드","2026년 12월","수강생 실습 작품입니다."],
+["sichimi_smp","p","DfyeDU_Hy4A","L","mn","cy","‘2030대도 찾는 이유’ 남성 카드","좋아요 31 · 댓글 2 · 2026년 11월","나이 고민을 제목으로 뽑았습니다. 하늘색 형광펜 느낌이 이 계정의 공통 장식입니다."],
+["sichimi_smp","p","DfdjoMGH3WV","S","g","c","‘달라지는 변화 3가지’, 집게로 꽂은 사진","좋아요 31 · 2026년 11월","시술 전 사진을 집게 그림에 꽂은 것처럼 꾸몄습니다."],
+["sichimi_smp","p","DfeZkurnyAZ","M","n","c","남성 M자, 네 칸 정보 카드","좋아요 43 · 댓글 2 · 2026년 11월",""],
+["sichimi_smp","p","Dgq9d9lH9fp","M","x","c","삭발 스타일 전후 네 칸","좋아요 35 · 2026년 12월","‘이미 삭발인데 왜 하냐’는 질문에 사진으로 답합니다."],
+["more.black_","p","DahdQybFDKz","S","g","cy","완성 사진과 가르마 확대 비교","댓글 6 · 2026년 7월","아래에 확대 사진 두 장을 넣어 밀도 차이까지 보여 줍니다."],
+["more.black_","p","DhUw19Kk6H7","L","g","c","두 사람처럼 겹친 가르마 카드","2026년 12월",""],
+["more.black_","p","DhUxIfik4qW","T","n","c","남성 이마선, 작은 before·after 글자표","2026년 12월",""],
+["tani_smp","p","DX6a9VZgWZ0","L","m","c","남성 정수리 4회차 완성","좋아요 47 · 2026년 5월","회차가 달라도 틀이 같습니다. 아래 2·3회차 카드와 나란히 보세요."],
+["tani_smp","p","DXV2tTtAZS5","L","m","c","남성 정수리 3회차, 진행 중","좋아요 36 · 2026년 4월","진행 중이면 카드에 ‘완성X’라고 적습니다."],
+["tani_smp","p","DXD6ZHmgXJ8","L","m","c","60대 남성 정수리 2회차, 진행 중","좋아요 30 · 2026년 4월",""],
+["tani_smp","p","DXvy_VsgedT","L","mn","c","남성 앞머리부터 정수리까지 4회차","좋아요 29 · 2026년 4월",""],
+["jacobs_smp","p","DeXsGKDE2BA","M","m","c","남성 정수리 세 칸, Before·1st·2nd","2026년 10월","같은 틀에 배경만 흰색입니다."],
+["jacobs_smp","p","Dgpb7pgJ0kt","L","g","c","여성 정수리 2회차, 자주색 띠","2026년 12월","총 4회 중 2회차라고 밝혔습니다."],
+["dupium_smp","p","Dd00ETgI-9I","L","g","c","‘밝은 조명 아래에서도 문제없어요’","댓글 2 · 2026년 9월","고객이 불편한 순간을 제목으로 썼습니다."],
+["dupium_smp","p","DdvMd9QozNB","L","g","c","같은 제목, 다른 고객","2026년 9월","앞의 @dupium_smp 카드와 틀과 제목이 같습니다."],
+["dupium_smp","p","DdTjwc-SlRu","L","g","cy","‘셀카도 당당하게!’ 가르마 카드","좋아요 37 · 2026년 9월",""],
+["dupium_smp","p","DdlXTZUIwtQ","L","hn","c","‘헤어라인 문신’ 옆모습 카드","2026년 9월",""],
+["dupium_smp","p","Db79l-MyQtD","L","m","c","50대 남성 정수리, 주황 제목 띠","좋아요 37 · 2026년 8월",""],
+["chaeor_.smp","p","Dcpxurtmdqh","L","m","c","회색 배경 남성 정수리, 큰 글자","좋아요 1 · 2026년 8월","큰 글자 두 개와 사진 두 장만 둔 단순한 배치입니다."],
+["chaeor_.smp","p","DcpxjXyGfgw","L","m","c","같은 틀, 고개 숙인 정면","2026년 8월",""],
+["chaeor_.smp","p","DcVTGhhmeBL","L","g","c","흰 배경 여성 가르마, 같은 틀","좋아요 2 · 2026년 8월",""],
+["chaeor_.smp","p","DcNulP9mTp9","L","n","c","남성 옆 헤어라인, 같은 틀","2026년 8월",""],
+["stellastudio_smp","p","C5DM-41yYSF","L","m","c","40대 남성 정수리, 손글씨 제목","좋아요 424 · 2024년 3월","새로 모은 사진 게시물 중 좋아요가 가장 많습니다."],
+["mong_scalp","p","DfC527kzQwG","L","g","cy","가르마 전후와 가운데 확대 원","2026년 10월","사진 두 장 사이에 확대한 원을 겹쳤습니다. 글자가 많은 편이라 줄여서 쓰면 더 좋습니다."],
+["mong_scalp","p","DfzLhZ-TQlc","L","x","c","모발이식 흉터 커버 카드","2026년 11월",""],
+["mong_scalp","p","DgJKtetzwzO","T","h","cy","둥근 헤어라인, 비스듬히 나눈 카드","2026년 11월",""],
+["moharin.smp","p","DgR2zPaj5Ie","T","g","c","‘하루종일 거울만 봤어요’","2026년 11월","위가 시술 후, 아래가 시술 전입니다. 피드에서는 완성된 모습이 먼저 보입니다."],
+["moharin.smp","p","DZpFJzjjw_O","T","g","c","고객 감사 인사를 넣은 가르마 비교","2026년 6월","위가 시술 후입니다."],
+["moharin.smp","p","Dd21wcND1WK","T","g","c","비스듬한 가르마, 고객 말 한 줄","2026년 9월","위가 시술 후입니다."],
+["moharin.smp","p","DhU_KHLD2eB","T","g","c","마지막 시술을 마친 고객의 가르마","2026년 12월","위가 시술 후입니다."],
+["modeline_scalp","p","DhbhKt3D0fu","M","g","ct","가르마, 전·후·6개월 뒤 세 장","댓글 1 · 2026년 12월","시술 직후와 6개월 뒤를 한 장에 넣었습니다."],
+["modeline_scalp","p","DhY0sniD113","M","g","ct","정수리, 전·후·6개월 뒤 세 장","댓글 1 · 2026년 12월",""],
+["modeline_scalp","p","DhcyxDTPqYc","T","g","cy","‘염색모도 자연스럽게’","2026년 12월","밝은 머리 고객이 가장 걱정하는 점을 제목으로 썼습니다."],
+["mook.official_","p","DhDcreBGZc6","L","h","c","50대 여성 헤어라인, 마스크 쓴 정면","댓글 1 · 2026년 12월","나이대와 요청 사항을 캡션 첫 줄에 적습니다."],
+["mook.official_","p","DgH-VMRPrhB","T","g","c","40대 여성 가르마·정수리","2026년 11월","회색 배경과 옅은 로고로 통일했습니다."],
+["mook.official_","p","DgfIh8nDz7E","T","g","c","30대 여성 가르마, 같은 틀","댓글 1 · 2026년 12월",""],
+["mofidence_smp","p","DfoazEbThBg","T","h","c","헤어라인, 테두리만 있는 큰 BEFORE","좋아요 11 · 2026년 11월","BEFORE는 테두리 글자, AFTER는 채운 글자로 써서 숱이 채워진 느낌을 글자로도 냈습니다."],
+["mofidence_smp","p","DbqHbZiz3E1","L","g","c","가르마 좌우, 같은 글자","좋아요 14 · 2026년 8월",""],
+["inkbon_scalp","p","DSl_TbakoNm","L","m","c","중년 남성 정수리, 비스듬히 겹친 카드","2025년 12월","배경을 지우고 두 사람처럼 겹쳐 놓았습니다."],
+["inkbon_scalp","p","DaK2ycSzdMh","L","m","c","시술 후를 앞에 크게 겹친 카드","2026년 6월","아래에 고객이 한 말을 작게 넣었습니다."],
+["inkbon_scalp","p","DbImTFbzgbP","L","h","c","‘자신감을 되찾는 헤어라인’","2026년 7월",""],
+["inkbon_scalp","p","Dc3BXYuTfGH","S","m","c","70대 남성 정수리, 원형 시술 전","2026년 9월","‘퇴직 후 바로 시작했습니다’라는 한 줄이 사연을 만듭니다."],
+["secretink_scalp","p","Dg7mAoChfGN","T","xm","c","잔흔 커버, 세로 상호 카드","좋아요 12 · 2026년 12월",""],
+["secretink_scalp","p","DgRxBnSBJg0","L","x","c","삭발 뒤통수를 반으로 나눈 사진","좋아요 21 · 2026년 11월","한 사람의 머리를 가운데에서 나눠 왼쪽은 시술 전, 오른쪽은 시술 후로 이었습니다."],
+["nobless.scalp","p","Cf5r2fML44X","T","x","c","삭발 이마선, 금색 손글씨 로고","2022년 7월",""],
+["nobless.scalp","p","Cvnn_hLBcgL","T","gm","c","흰 배경 정수리, 금색 로고","2023년 8월","배경을 지우고 두 사진 사이에 로고를 겹쳤습니다."],
+["nobless.scalp","p","CvnnyEYhNIR","T","gm","c","같은 틀, 다른 고객 정수리","2023년 8월",""],
+["scalren_sua","p","Dgc5diWEllG","L","g","c","‘가르마축소술’, 상호가 적힌 가림판","좋아요 14 · 2026년 12월","어두운 배경에 밝은 가림판을 써서 가르마로 시선이 갑니다."],
+["scalplee.smp","p","DhQoCHZnyYB","T","h","c","배경을 지운 헤어라인 옆모습, 3회차","2026년 12월","흰 배경에 머리만 남기고 작은 글자표를 붙였습니다."],
+["dramatique_smp","p","DAktnRxzO0_","L","x","c","삭발 옆모습, 구레나룻까지","2024년 10월","아래쪽에 큰 영문 상호를 옅게 깔았습니다."],
+["dramatique_smp","p","DAX8PVRSciz","L","x","c","삭발 정면, 같은 틀","2024년 9월",""],
+["dramatique_smp","p","C_fYJFSSKjy","L","g","c","마스크 쓴 여성 가르마","2024년 9월",""],
+["dramatique_smp","p","C_P4gUZyeSY","L","g","c","시술 전은 흰 마스크, 후는 검은 마스크","2024년 8월","마스크 색만 달라도 전후가 바로 구분됩니다."],
+["dramatique_smp","p","C-mubOTy2l_","L","x","c","모발이식 자국 커버, 근접 비교","2024년 8월",""],
+["hapu.smp","p","DgjUOJaBdbP","T","g","cy","30대 여성 가르마, 겹친 사진과 설명","2026년 12월",""],
+["dotori_smp","p","DYmmdkIgcZH","T","g","c","여성 가르마 9회차, 노란 로고","댓글 1 · 2026년 5월",""],
+["dotori_smp","p","DXGxdFOgQR1","T","h","c","여성 헤어라인, 같은 로고","댓글 1 · 2026년 4월",""],
+["dotori_smp","p","DWoPOnDAcS7","T","n","c","모발이식 뒤 남성 헤어라인 보강","2026년 4월",""],
+["d_black_smp","p","DhLDUpiyrJz","T","g","c","여성 가르마, 가운데 로고","좋아요 71 · 2026년 12월","회색 벽과 검은 머리만 남겨 색이 거의 없습니다."],
+["hanol_scalp_","p","DhblaQiOokc","T","g","","글자만 얹은 가르마 비교","댓글 2 · 2026년 12월","사진 두 장에 Before, After와 작은 문구만 넣었습니다. 휴대폰 기본 편집으로도 만들 수 있습니다."],
+["droplet_smp","p","DhSOYAlEZeO","T","g","y","20대 고객, 앞머리 있는 가르마","댓글 2 · 2026년 12월","회색 벽 앞에서 같은 각도로 찍어 위아래로 붙였습니다. 앞머리와 잔머리를 그대로 두어 자연스럽습니다."],
+["dark_vivid_","reel","DUSuzN3gdhZ","V","g","y","‘이랬던 내 가르마가’ 전후 영상","조회 2만 · 댓글 2 · 2026년 2월","고객이 직접 말하는 듯한 자막 한 줄로 시작합니다. 옷차림이 평소 모습이라 후기처럼 보입니다."],
+["dark_vivid_","reel","Dcssgkghim0","S","g","y","시술 후 크게, 시술 전은 위에 작게","조회 4,727 · 댓글 2 · 2026년 8월","흰 커튼 앞에서 상반신까지 찍었습니다. 글자는 BEFORE, AFTER와 설명 한 줄뿐입니다."],
+["alld_smp","p","DhSZh1eyjVg","S","g","y","누운 자세 결과 사진, 원형 시술 전","댓글 3 · 2026년 12월","연말 분위기의 숍 안에서 찍고 시술 전은 동그라미로 넣었습니다. 숍 분위기까지 같이 보입니다."],
+["moosoo_portfolio","reel","Db9-TxWum-C","T","g","y","갈색으로 염색한 모발의 가르마","조회 1.3만 · 좋아요 213 · 댓글 6 · 2026년 8월","염색한 고객이 자주 묻는 색 차이를 다룹니다."],
+["mullae_hwasil_scalp","reel","Dd-RKeaMqmP","T","m","y","남성 정수리, 위아래 비교","조회 17만 · 좋아요 158 · 댓글 3 · 2026년 10월","남성 게시물 중 조회수가 가장 높습니다. 제목은 가운데, 영문은 아래에 작게 넣었습니다."],
+["mullae_hwasil_scalp","reel","DhUHHptshQK","L","m","y","20대 정수리 탈모, 좌우 비교","조회 5,632 · 좋아요 145 · 댓글 2 · 2026년 12월","뒤통수 두 장을 나란히 놓고 20대 고민이라고 캡션에 밝혔습니다. 올린 지 3일 된 숫자입니다."],
+["mullae_hwasil_scalp","reel","Dfqcq7ZMSSc","S","n","y","M자 이마 커버, 정면 얼굴","조회 9.4만 · 좋아요 152 · 댓글 2 · 2026년 11월","모델 고객의 정면 사진을 크게 쓰고 시술 전은 모서리에 넣었습니다."],
+["mullae_hwasil_scalp","reel","De27sfXMu6N","S","n","y","넓은 이마 커버, 정면 얼굴","조회 4.8만 · 좋아요 149 · 댓글 4 · 2026년 10월","시술 전 이마를 같은 정면 각도로 겹쳐 비교가 쉽습니다."],
+["rowbrow_","reel","DetmfXPqNIZ","S","h","y","M자 헤어라인, 둥근 시술 전 사진","댓글 4 · 2026년 10월","밝은 배경에 손글씨 느낌 로고를 작게 넣었습니다. 계정 맨 위에 고정한 게시물입니다."],
+["in_n._.mood","p","DcvKsuJJe_P","S","h","y","머리를 넘긴 옆얼굴과 원형 시술 전","댓글 11 · 2026년 9월","장갑 낀 손으로 머리를 넘겨 이마선을 보여줍니다. 글자는 Before 하나뿐입니다."],
+["in_n._.mood","p","Dgg22GxH7BF","S","h","y","풀어 내린 머리와 원형 시술 전","댓글 21 · 2026년 12월","베이지 톤으로 배경과 옷 색을 맞췄습니다."],
+["in_n._.mood","p","DhMsB_ght2c","L","h","y","옆얼굴 좌우 비교","댓글 8 · 2026년 12월","같은 옆얼굴을 반씩 붙이고 로고만 얹었습니다."],
+["dodream_smp","reel","DQ_n1l2Et4z","S","h","y","손거울을 든 고객, 작은 시술 전 사진","조회 1,951 · 댓글 23 · 2025년 11월","마스크로 얼굴을 가려도 분위기가 살아 있습니다. 얼굴 공개를 꺼리는 고객에게 맞습니다."],
+["the.ine___","reel","DbtJ1sXzFmH","S","h","y","누운 자세 헤어라인, 영문 제목","댓글 3 · 2026년 8월","눈을 흐리게 처리하고 이마선에 초점을 맞췄습니다."],
+["cha.oreum_academy","reel","DFCyoU2ygLx","T","g","","숱이 부족한 정수리 전체","조회 14.4만 · 좋아요 544 · 댓글 14 · 2025년 1월","큰 제목 없이 사진 두 장으로만 보여줍니다. 확인한 게시물 중 좋아요가 가장 많습니다."],
+["ondeep_scalp","reel","DbBBqdypQee","V","g","","정수리·가르마, 1회 시술 결과","조회 36만 · 좋아요 474 · 댓글 38 · 2026년 7월","표지는 해외 일정 공지이고, 재생하면 전후 비교가 나옵니다."],
+["moosoo_portfolio","reel","DhKWRtLu8bH","T","h","","M자 헤어라인","조회 2.4만 · 좋아요 174 · 댓글 8 · 2026년 12월","흰 천으로 얼굴을 덮어 이마선만 보이게 찍었습니다."],
+["official.luss","reel","DbknoqDu12A","T","g","","여성 가르마, 3차 시술 직후","조회 1.1만 · 2026년 8월","가운데에 고민 한 줄을 크게 넣었습니다."],
+["avenew_smp","reel","DPJiw_vkknD","S","g","y","모델 고객의 가르마","조회 9만 · 좋아요 386 · 댓글 8 · 2025년 9월","고객의 직업과 고민을 첫 문장에 써서 사연처럼 읽힙니다."],
+["cha.oreum_academy","reel","DhMWkzuMzfa","S","g","","여성 정수리 가마","조회 2.3만 · 댓글 5 · 2026년 12월","before, after 글자표만 붙여 바로 이해됩니다."],
+["ondeep_scalp","reel","DgMf0CGKHoD","S","h","","여성 헤어라인 교정","조회 2,384 · 2026년 11월","마스크로 얼굴을 가리고 머리 모양은 살렸습니다."],
+["cha.oreum_academy","reel","DEZPCKYSfvK","V","g","","빗으로 가르마를 짚는 영상","조회 38만 · 좋아요 496 · 댓글 16 · 2025년 1월","빗 끝으로 비어 보이는 곳을 가리켜 시선을 모읍니다."],
+["cha.oreum_academy","reel","DJ8e-UgBvZe","V","g","","누운 자세 여성 가르마","조회 22.8만 · 댓글 11 · 2025년 5월","계정 맨 위에 고정한 대표 영상입니다."],
+["moosoo_portfolio","reel","DeodnmvuAdv","V","h","","밝게 염색한 모발의 헤어라인","조회 4.6만 · 좋아요 362 · 댓글 10 · 2026년 10월","색상을 어떻게 맞추는지 자막으로 설명합니다."],
+["novea_smp","reel","DdkwgUhsgHw","V","g","y","20대 가르마 3회차","조회 4.1만 · 좋아요 50 · 2026년 9월","위쪽 여백에 상호, 나이대, 회차만 적었습니다."],
+["moosoo_portfolio","reel","DelUsfruQRm","T","g","t","1년 6개월 뒤 가르마·정수리","조회 2.9만 · 좋아요 256 · 댓글 6 · 2026년 10월","옅어진 부분도 있다고 캡션에 솔직하게 적었습니다."],
+["moosoo_portfolio","reel","DhVH8R5ubmz","T","g","t","1년 뒤 다시 찾은 고객","조회 2.2만 · 좋아요 170 · 댓글 4 · 2026년 12월","표지 제목을 고객이 자주 하는 질문으로 썼습니다."],
+["ondeep_scalp","reel","De1dvY-pjjn","S","h","t","탈각 3개월 후 헤어라인","조회 5,797 · 댓글 2 · 2026년 10월","보정하지 않았다고 캡션에 밝혔습니다."],
+["oic.smp","reel","DhcewL4xscL","L","gm","","정수리 좌우 비교 영상","좋아요 10 · 댓글 2 · 2026년 12월",""],
+["oic.smp","reel","DglyfJQhsQB","L","g","","여성 가르마 좌우 비교 영상","2026년 12월",""],
+["oic.smp","reel","DhXh-7IRkiq","S","m","","남성 정수리, 시술 전은 왼쪽 위에 작게","댓글 3 · 2026년 12월",""],
+["oic.smp","reel","DfyHrjkxDqF","S","g","y","마스크 쓴 여성 가르마, 시술 전은 작게","조회 4,814 · 좋아요 145 · 댓글 2 · 2026년 11월","이 계정에서 확인한 영상 중 조회수가 가장 높습니다."],
+["thescalp_coco","reel","DhfTSG4tY1g","S","g","y","가림판을 든 여성 고객, 시술 전은 작게","좋아요 8 · 2026년 12월",""],
+["thescalp_coco","reel","DhUqpotNotd","S","gm","","가림판을 든 고객, 시술 전은 작게","좋아요 14 · 댓글 1 · 2026년 12월",""],
+["re.forest_smp","p","DgKg27mvmLt","S","h","","여성 옆얼굴 헤어라인, 시술 전은 위에","좋아요 19 · 2026년 11월",""],
+["re.forest_smp","reel","DhFUt_1vp8c","S","g","","여성 가르마 후기 영상","좋아요 20 · 댓글 6 · 2026년 12월","고객이 직접 한 말을 캡션 첫 줄에 썼습니다."],
+["sichimi_smp","reel","DhSiY48tmY4","V","h","yt","헤어라인 시술 3년 뒤 본인 후기","좋아요 48 · 댓글 10 · 2026년 12월","원장이 직접 받은 시술의 3년 뒤 모습입니다."],
+["tani_smp","reel","DWRNk8RAcnD","T","m","","60대 남성 정수리 1회차","조회 8,829 · 좋아요 94 · 댓글 1 · 2026년 3월","모발이식을 받은 고객입니다."],
+["jacobs_smp","p","Ded8N6pz_US","L","g","","숍에서 찍은 가르마 2회 전후","2026년 10월","글자표만 붙인 단순한 비교입니다. 거울과 원장 모습까지 같이 나옵니다."],
+["dupium_smp","p","DcisEDTyzzT","T","g","","누운 자세 가르마, 가운데 고객 말","좋아요 43 · 2026년 8월","주황 띠에 고객이 한 말을 그대로 넣어 두 사진의 경계로 썼습니다."],
+["dupium_smp","p","DbqDKE_BBko","T","g","y","웨딩 촬영을 앞둔 고객의 가르마","좋아요 43 · 2026년 8월",""],
+["dupium_smp","reel","Dd5xPcvyv9e","T","g","","여성 가르마 2회 시술 영상","좋아요 3 · 2026년 9월",""],
+["dupium_smp","reel","Ddsy5AaSIH_","T","hn","","헤어라인 커버 영상","댓글 1 · 2026년 9월",""],
+["mong_scalp","reel","DhG6zeiTY-A","S","h","y","여성 헤어라인과 옆머리","댓글 5 · 2026년 12월",""],
+["mong_scalp","reel","Dgc6yZjTxFn","T","g","","가르마 위아래, 가운데 큰 제목","댓글 5 · 2026년 12월",""],
+["modeline_scalp","p","DheGLdoEsYM","T","g","","누운 자세 가르마, 산후 탈모","댓글 1 · 2026년 12월",""],
+["modeline_scalp","p","DhWe4syP3GJ","M","gm","","정수리 사진을 모은 모음 표지","2026년 12월","시술 사례가 쌓이면 이런 모음 게시물도 만들 수 있습니다."],
+["mofidence_smp","reel","Df8aJyihCpm","T","g","","여성 가르마 위아래 영상","좋아요 10 · 2026년 11월",""],
+["inkbon_scalp","p","DXi5N41E0ri","S","x","","다른 숍 시술을 보완한 사례","2026년 4월","화살표로 시술 전 원을 가리킵니다."],
+["inkbon_scalp","p","DdQU0EWTn6_","T","g","","가르마 위아래, 가운데 상호","2026년 9월",""],
+["scalren_sua","p","DhRptdFGcz2","T","g","","가르마 위아래 사진","좋아요 12 · 댓글 1 · 2026년 12월",""],
+["scalplee.smp","reel","DhQIIRHvCWp","S","g","y","젊은 여성 상반신, 시술 전은 작게","2026년 12월",""],
+["scalplee.smp","reel","DhDkwSZRTjO","S","g","","정수리 완성 모습, 시술 전은 작게","좋아요 199 · 댓글 1 · 2026년 12월",""],
+["scalplee.smp","reel","Df5CzwbPR14","V","h","yt","모델 고객의 헤어라인 6개월 후기","조회 6,104 · 좋아요 108 · 댓글 1 · 2026년 11월",""],
+["omdot.smp","reel","DhaNJmyhvvh","T","g","","정수리 위아래, 가운데 영문 띠","댓글 2 · 2026년 12월",""],
+["rowoon_smp","p","Dea73neS46Z","S","mx","","남성 정수리 잔흔 커버, 원형 시술 전","2026년 10월",""],
+["rowoon_smp","reel","Dda0KCWywMg","S","m","","‘가까이서 봐도 자연스러운 결과’","댓글 39 · 2026년 9월",""],
+["plitvice_smp","p","CX0Wxpkvvhu","L","m","","남성 정수리 3회차, 흰 여백","2021년 12월",""],
+["plitvice_smp","p","CXGPiZ5vsd4","T","g","","여성 정수리 3회차","2021년 12월",""],
+["comma_themoon.songdo","p","DWQapjGjwIl","M","m","","남성 두 명의 정수리 네 칸","2026년 3월",""],
+["comma_themoon.songdo","p","DgCrVhfhhw2","L","m","","같은 벽 앞에서 찍은 뒤통수","2026년 11월",""],
+["the9_gwangju_bro_scalp","p","ChZPPmWPd_o","S","m","","남성 정수리, 시술 전은 오른쪽 아래","좋아요 39 · 2022년 8월",""],
+["the9_gwangju_bro_scalp","p","ChT_Jflvh5i","T","h","","둥근 이마 헤어라인","좋아요 64 · 2022년 8월","위가 시술 후, 아래가 시술 전입니다."],
+["the9_gwangju_bro_scalp","p","CfAzyhxvPzc","S","g","","정수리 크게, 원형 시술 전","좋아요 44 · 2022년 6월",""],
+["jejedesign_smp","p","DhY_D7jueh0","T","g","","여성 가르마 3회, 수강생 작품","2026년 12월","색을 보정하지 않은 원본이라고 밝혔습니다."],
+["jejedesign_smp","reel","DhemKlihehl","T","g","","같은 고객의 영상 버전","댓글 1 · 2026년 12월",""],
+["remple_smp","p","DNzYqvRZglC","L","h","y","여성 옆얼굴 헤어라인, 가운데 로고","댓글 3 · 2025년 8월","얼굴과 표정까지 보여 화보처럼 보입니다."],
+["remple_smp","p","Dd8FxwmE5hz","T","g","","앞머리 쪽 가르마 보강","댓글 1 · 2026년 10월","두 사진 경계에 흰 로고 하나만 얹었습니다."],
+["remple_smp","p","DbSBqTxE-pY","T","g","","예비 신부의 가르마와 정수리","댓글 1 · 2026년 7월",""],
+["remple_smp","p","Ddfa7IOE4cm","T","n","","남성 양쪽 이마선","2026년 9월",""],
+["remple_smp","p","Dczsca9TcYr","L","n","","남성 구레나룻 연장","2026년 9월","흔하지 않은 부위라 메뉴 소개용으로 참고할 만합니다."],
+["hapu.smp","p","DftccC7xfhu","T","hn","","헤어라인과 잔머리 커트","2026년 11월",""],
+["hapu.smp","p","DfZDtwKq5rF","T","gm","","정수리, 3회 중 2회차","2026년 11월","다음 회차에 더 채운다고 캡션에 적었습니다."],
+["hapu.smp","reel","DghKWNuRtBX","S","g","","가르마 2회차, 시술 전은 위에","댓글 1 · 2026년 12월",""],
+["oh.smp","p","DhSUivHBDz1","S","h","","헤어라인 완성, 원형 시술 전","좋아요 19 · 2026년 12월","고객이 직접 보내 준 사진입니다."],
+["oh.smp","reel","DguEbTUs74s","T","h","","여성 헤어라인 3회차 완성","좋아요 45 · 댓글 21 · 2026년 12월",""],
+["dbl_smp","reel","Df4r4znAyM6","T","g","","가르마 위아래 영상","좋아요 8 · 2026년 11월",""],
+["dbl_smp","reel","DeeQgJ4gFHt","T","gm","","정수리 위아래 영상","좋아요 19 · 댓글 1 · 2026년 10월",""],
+["kim.goon_smp","p","Dg4-BRnSRXC","M","m","","남성 전두부 네 칸","2026년 12월",""],
+["kim.goon_smp","p","Dhbvl-jSV01","L","n","","남성 옆 이마선","좋아요 11 · 2026년 12월",""],
+["kim.goon_smp","p","Dfo5SPhyil5","L","m","","남성 정수리 1회차","2026년 11월",""],
+["kim.goon_smp","reel","DgXC7mpyB8f","L","n","","남성 M자 1회차, 정면 두 장","좋아요 21 · 댓글 2 · 2026년 11월",""],
+["baekhae_smp","reel","De88KT9K-vf","S","g","","30대 고객 가르마, 작은 시술 전","좋아요 78 · 댓글 18 · 2026년 10월",""],
+["baekhae_smp","reel","DgFC8QGqHQ_","S","g","","출산 뒤 가르마가 고민이던 고객","좋아요 67 · 댓글 19 · 2026년 11월","‘빈 가르마가 고민이면 필수’라는 큰 제목을 썼습니다."],
+["baekhae_smp","reel","Deg99KbJZrZ","S","m","","50대 남성 정수리, 원형 시술 전","좋아요 90 · 댓글 12 · 2026년 10월",""],
+["yoonbelle_scalp","reel","DhP2oOXp29z","S","g","y","정수리 근접 촬영, 원형 시술 전","좋아요 274 · 댓글 3 · 2026년 12월","두피페인팅 계정입니다. 새로 모은 영상 중 좋아요가 많은 편입니다."],
+["abonneu_smp","p","DhchrOIjx6E","T","g","","가르마 2회차 후, 자막형","2026년 12월",""],
+["abonneu_smp","p","DhDlfG8gQXy","T","m","","남성 가마, 장갑 낀 손으로 벌려 촬영","2026년 12월",""],
+["abonneu_smp","p","DhDi2oFEVrG","T","g","","가는 모발의 정수리","2026년 12월",""],
+["ofy_vin_smp","reel","DgbeWBFRnta","T","h","y","여성 헤어라인, 문구가 적힌 가림판","좋아요 19 · 댓글 1 · 2026년 12월",""],
+["ofu.scalp_","p","DWxvOrtD3Eh","S","h","","여성 헤어라인, 원형 시술 전","좋아요 2 · 2026년 4월",""],
+["ofu.scalp_","p","DWlJ9Z8jyUu","T","n","","남성 M자 헤어라인","좋아요 2 · 2026년 4월",""],
+["barbie_line_","p","DMSgHADzo6Z","T","h","","넓은 이마와 잔흔 커버, 여성 헤어라인","2025년 7월",""],
+["d_black_smp","p","Dgtls2TpVKp","T","x","","삭발 스타일, 근접 결과","좋아요 83 · 2026년 12월",""],
+["dotline_scalp","p","DgXlIE5lAAc","T","n","","중년 남성 M자, 5회차 완성","2026년 11월","시술 회차와 비용까지 캡션에 적었습니다."],
+["dotline_scalp","p","Dfr7DK6FFjw","T","g","","여성 정수리 위아래","2026년 11월",""],
+["dotline_scalp","p","DZW7KTlFCjD","L","h","","여성 옆얼굴 헤어라인과 옆머리","2026년 6월",""],
+["dotline_scalp","p","DYwwuedFGvo","L","h","","각진 헤어라인을 채운 정면 비교","2026년 5월",""],
+["dotline_scalp","p","DYzumHjGWwS","M","m","","남성 앞·위·뒤 여러 각도","2026년 5월",""],
+["mayjun_official","p","DKmMdSMS6RU","L","m","","남성 뒤통수 좌우","2025년 6월","글자 없이 사진만 붙였습니다."],
+["mayjun_official","p","DE_3exgyR6Z","L","m","","남성 정수리 좌우","2025년 1월",""],
+["mayjun_official","p","C2eykL9xO4n","T","hn","","머리띠로 넘긴 헤어라인","2024년 1월",""],
+["miinmoa","reel","Dcz6v_AqV4_","S","h","","헤어라인 1차, 원형 시술 전","좋아요 1 · 2026년 9월",""],
+["miinmoa","reel","Dcz6bMNCPdN","T","h","","여성 헤어라인 위아래","좋아요 1 · 2026년 9월",""],
+["miinmoa","reel","Dcu2LloqLqx","T","n","","남성 옆머리","좋아요 1 · 2026년 9월",""],
+["miinmoa","reel","Dcu194ZiapZ","T","g","","여성 정수리","좋아요 1 · 2026년 9월",""],
+["moosoo_portfolio","reel","DdDz9o4Op7Q","T","g","","오래 같은 가르마를 탄 고객","조회 2.5만 · 좋아요 347 · 댓글 18 · 2026년 9월","고객이 겪는 상황을 질문으로 바꿔 표지에 넣었습니다."],
+["moosoo_portfolio","reel","DfZfDznuCqR","V","g","t","가르마 1년 뒤 실제 모습","조회 2.1만 · 좋아요 245 · 댓글 7 · 2026년 11월",""],
+["moosoo_portfolio","reel","DfTlcViu8WN","T","m","","결혼을 앞둔 남성의 정수리","조회 2.1만 · 좋아요 220 · 댓글 6 · 2026년 11월",""],
+["moosoo_portfolio","reel","Db5SV7WOltZ","T","g","","밝은 모발의 가르마","조회 1.4만 · 좋아요 232 · 댓글 5 · 2026년 8월",""],
+["moosoo_portfolio","reel","DbxyZssuIYN","T","gm","t","1년 뒤에도 자연스러운지 답하는 영상","조회 1만 · 좋아요 228 · 댓글 4 · 2026년 8월",""]
+];
+const accounts=[
+["mayjun_official","서울 강남","4.3만",3,"–","–","눈썹 위주, 두피문신 3개는 맨 위에 고정"],
+["d_black_smp","서울 강남","3.6만",2,"–","–","검정과 회색으로만 만든 피드, 삭발 스타일"],
+["jejedesign_smp","서울 합정","3.4만",2,"–","–","보정하지 않은 위아래 비교"],
+["tonde.studio","서울 강남","3.2만",5,"2.1만","6.1만","사진 틀이 가장 잘 통일된 계정"],
+["talmowang.official","서울 청담","3.2만",0,"3,400","1.7만","교육·확대 영상 위주, 전후 사진은 적음"],
+["ondeep_scalp","서울 신사","1.9만",3,"3,700","36만","여성 헤어라인·가르마"],
+["thegray_t.o.p","동해","1.9만",0,"490","683","같은 각도의 위아래 비교"],
+["moosoo_portfolio","서울 청담","1.7만",10,"2.1만","4.6만","최근 릴스 대부분이 전후 비교"],
+["yoonbelle_scalp","분당","1.7만",1,"–","–","두피페인팅, 근접 촬영"],
+["cha.oreum_academy","서울 강남","1.6만",5,"2.6만","38만","전후 영상 조회수가 가장 높음"],
+["rowbrow_","서울 압구정","1.6만",1,"안 보임","안 보임","눈썹 위주, 분홍빛 도는 밝은 피드"],
+["in_n._.mood","서울 송파","1.5만",3,"2.2만","9.2만","헤어라인 전문, 화보 같은 인물 사진"],
+["secretink_scalp","천안","1.5만",2,"–","–","세로 상호, 삭발과 잔흔 커버"],
+["mook_smp","서울 강남","1.4만",0,"3,400","4.2만","수강생 모집 콘텐츠 위주"],
+["ofy_vin_smp","서울 한남","1.4만",1,"–","–","문구가 적힌 가림판"],
+["avenew_smp","인천","1.3만",2,"2,000","9만","회차별 변화, 확대 사진"],
+["j_flit_smp","서울 홍대","1.3만",2,"–","–","베이지 배경 카드, 수강생 작품"],
+["sichimi_smp","인천 청라","1.3만",6,"–","–","질문형 큰 제목과 하늘색 강조"],
+["alld_smp","서울 강남","1.1만",1,"안 보임","안 보임","가르마 위주, 숍 인테리어까지 함께 노출"],
+["mong_scalp","서울 강남","1.1만",5,"–","–","설명이 많은 정보형 카드"],
+["darom.smp","서울 강남","1만",1,"700","4.5만","베이지 배경과 로고 틀"],
+["mo_re.than","대구","1만",0,"1,800","6,943","검은 장갑으로 가르마를 벌려 촬영"],
+["official.luss","서울 홍대","1만",1,"370","1.1만","고객 사연과 후기 카드"],
+["dark_vivid_","서울 잠실","1만",3,"8,500","2.4만","젊은 여성 가르마, 흰 커튼 배경"],
+["thescalp_coco","춘천","9,745",6,"–","–","세로 상호, 얼굴 가림판"],
+["scalplee.smp","서울 강남","9,288",4,"–","–","배경을 지운 흰 카드와 화보형 영상"],
+["the.ine___","분당","8,161",1,"안 보임","안 보임","헤어라인·눈썹, 작은 로고와 넓은 여백"],
+["scalren_sua","서울 강남","7,645",2,"–","–","‘가르마축소술’처럼 쉬운 말로 쓴 제목"],
+["jacobs_smp","의정부","6,972",4,"–","–","회차를 세 칸으로 비교"],
+["droplet_smp","서울 은평","6,500",1,"안 보임","안 보임","두피문신 전문, 회색 벽 앞 같은 각도"],
+["soom__smp","대구","6,142",3,"–","–","흰 배경과 분홍 상호로 통일한 카드"],
+["melbus","부산","5,782",1,"–","–","흰 배경 위아래 비교, 2023년 게시물 참고"],
+["dupium_smp","청주","5,723",9,"–","–","고객 고민을 제목으로 쓴 같은 틀의 카드"],
+["mullae_hwasil_scalp","서울 홍대","5,080",4,"9,600","17만","젊은 남성 정수리·헤어라인"],
+["barbie_line_","대전","4,860",1,"–","–","왁싱 위주, 두피문신 게시물은 적음"],
+["omdot.smp","천안","4,843",1,"–","–","어두운 화면에 영문 제목 띠"],
+["siall_smp","확인 못 함","4,837",1,"–","–","회색 배경과 확대 원"],
+["modeline_scalp","서울 마곡","4,781",5,"–","–","시술 6개월 뒤까지 한 장에"],
+["moharin.smp","서울 홍대","4,615",4,"–","–","시술 후를 위에 놓고 고객 말 한 줄"],
+["abonneu_smp","수원","4,264",3,"–","–","자막을 얹은 위아래 비교"],
+["dotori_smp","부산","4,249",3,"–","–","노란 로고로 통일"],
+["dbl_smp","서울 잠실","4,131",2,"–","–","위아래 전후 영상"],
+["inkbon_scalp","광주","4,000",6,"–","–","배경을 지우고 겹친 사진"],
+["dodream_smp","확인 못 함","3,775",1,"3,600","1.6만","헤어라인 교정, 고객 반응 영상"],
+["novea_smp","파주","3,770",1,"570","4.1만","여백이 많은 밝은 틀"],
+["more.black_","대전","3,708",4,"–","–","검정과 청록 글자표"],
+["neul.chaeum_smp","서울 강남","2,928",1,"–","–","부위 이름과 둥근 글자표"],
+["mofidence_smp","수원 광교","2,825",3,"–","–","테두리 글자와 채운 글자"],
+["truedot_studio","서울 성신여대","2,548",5,"–","–","회색 배경과 둥근 로고, 해외 고객"],
+["the9_gwangju_bro_scalp","광주","2,386",3,"–","–","2022년 게시물 참고"],
+["hapu.smp","서울 강동","2,125",4,"–","–","회차별 결과와 설명"],
+["stellastudio_smp","서울 역삼","2,015",1,"–","–","손글씨 제목, 흰 배경"],
+["oh.smp","안양","1,918",2,"–","–","은은한 헤어라인"],
+["roel_smp","대구","1,865",3,"–","–","베이지 배경과 큰 상호로 통일감이 좋음"],
+["nobless.scalp","일산","1,803",3,"–","–","금색 손글씨 로고, 2022~2023년 게시물 참고"],
+["miinmoa","대전","1,658",4,"–","–","원형 시술 전과 둥근 로고"],
+["mook.official_","서울 강남","1,566",3,"–","–","회색 배경과 옅은 로고, 나이대 표기"],
+["tani_smp","서울 구로","1,519",5,"–","–","회차마다 같은 틀로 기록"],
+["re.forest_smp","대구","1,311",5,"–","–","고객이 한 말을 제목으로 사용"],
+["chaeor_.smp","일산","1,234",4,"–","–","흰색·회색 배경에 큰 글자"],
+["dotline_scalp","분당","1,062",5,"–","–","비용과 회차를 함께 적음"],
+["dramatique_smp","평택","1,048",5,"–","–","삭발과 가르마, 같은 구도 반복"],
+["kim.goon_smp","양주·의정부","1,018",4,"–","–","남성 위주"],
+["comma_themoon.songdo","인천 송도","992",2,"–","–","같은 벽 앞 뒤통수 비교"],
+["oic.smp","수원","973",8,"–","–","여백과 작은 영문이 가장 깔끔한 계정"],
+["remple_smp","대전","967",5,"–","–","사진 가운데 흰 로고만"],
+["hanol_scalp_","진주","890",1,"–","–","글자만 얹은 단순한 위아래 비교"],
+["rowoon_smp","서울 강남","725",2,"–","–","잔흔 커버, 원형 시술 전"],
+["gon.scalp_artmake","서울 홍대","598",1,"–","–","남색 테두리 틀, 2024년 게시물 참고"],
+["baekhae_smp","서울 석계","534",3,"–","–","고객 사연으로 시작하는 영상"],
+["tami_scalp","인천 송도","396",1,"–","–","둥근 글자표와 가운데 로고"],
+["lecheum_smp","서울 강남","224",3,"–","–","참고 이미지와 가장 비슷한 틀"],
+["modenri_artmake","서울 홍대","197",1,"–","–","가운데 상호 띠, 일본 고객 대상"],
+["plitvice_smp","여수","152",2,"–","–","2021~2022년 게시물 참고"],
+["onyu.smp","대구","84",3,"–","–","새 계정, 베이지와 세리프 글자로 통일"],
+["ofu.scalp_","수원","18",2,"–","–","새 계정, 헤어라인 위주"]
+];
+const $=id=>document.getElementById(id);
+$('acc').innerHTML=accounts.map(a=>`<tr><td><a href="https://www.instagram.com/${a[0]}/" target="_blank" rel="noopener">@${a[0]}</a></td><td>${a[1]}</td><td class="n">${a[2]}</td><td class="n">${a[3]}</td><td class="n">${a[4]}</td><td class="n">${a[5]}</td><td>${a[6]}</td></tr>`).join('');
+
+const b='#f0c9b4',a='#2b1f26';
+const icon=s=>`<svg viewBox="0 0 76 95" aria-hidden="true"><rect width="76" height="95" fill="#efe6e1"/>${s}<rect x="1" y="1" width="74" height="93" fill="none" stroke="${a}" stroke-width="3"/></svg>`;
+const sets=[
+ {k:3,t:'구도',c:'shape',o:[
+  ['L','좌우로 나란히',icon(`<rect width="38" height="95" fill="${b}"/><rect x="38" width="38" height="95" fill="${a}"/>`),'앉은 자세에서 뒤통수나 정면을 찍을 때 맞습니다. 머리 크기와 높이를 맞춰야 차이가 또렷합니다. 배경, 글자, 로고 자리를 한 번 정하고 사진만 바꾸면 됩니다.'],
+  ['T','위아래로 쌓기',icon(`<rect width="76" height="47" fill="${b}"/><rect y="47" width="76" height="48" fill="${a}"/>`),'가르마와 이마선처럼 가로로 넓은 부위에 맞습니다. 두 사진 사이에 로고나 고객 말 한 줄을 넣으면 경계선 역할도 합니다. 보통 위가 시술 전이고, 반대인 게시물은 설명에 적었습니다.'],
+  ['S','결과 크게, 전은 작게',icon(`<rect width="76" height="95" fill="${a}"/><circle cx="53" cy="24" r="15" fill="${b}"/>`),'완성된 모습을 화면 가득 쓰고 시술 전은 모서리나 원 안에 넣습니다. 얼굴과 옷차림까지 보여 줄 수 있어 분위기를 살리기 좋습니다.'],
+  ['M','회차별·여러 장',icon(`<rect x="6" y="20" width="19" height="55" fill="${b}"/><rect x="28.5" y="20" width="19" height="55" fill="#8d6f68"/><rect x="51" y="20" width="19" height="55" fill="${a}"/>`),'회차마다 얼마나 채워지는지, 몇 달 뒤에는 어떤지 한 장에 보여 줍니다. 상담 때 자주 받는 질문에 답이 됩니다.'],
+  ['V','영상·후기',icon(`<rect width="76" height="95" fill="${b}"/><path d="M28 30l24 18-24 18z" fill="${a}"/>`),'재생하면 전후가 나오는 영상과 고객 후기입니다. 첫 화면에 시술 전을 보여 주고 같은 자리에서 시술 후로 바꾸는 방식이 많습니다.']]},
+ {k:4,t:'부위',o:[['g','여성 가르마·정수리'],['h','여성 헤어라인'],['m','남성 정수리'],['n','남성 헤어라인·M자'],['x','삭발·흉터·잔흔']]},
+ {k:5,t:'골라 보기',o:[['b','먼저 볼 것'],['c','글자·로고 넣은 카드'],['y','젊은 분위기'],['t','시간이 지난 결과'],['p','사진 게시물만']]}
+];
+const on={3:'',4:'',5:''};let shown=24;
+const has=(p,k,v)=>!v||(v==='p'?p[1]==='p':p[k].includes(v));
+const match=skip=>posts.filter(p=>[3,4,5].every(k=>k===skip||has(p,k,on[k])));
+$('pick').innerHTML=sets.map(s=>`<fieldset><legend>${s.t}</legend><div class="opts ${s.c||''}">${s.o.map(o=>`<button type="button" data-k="${s.k}" data-v="${o[0]}">${o[2]||''}<b style="font-weight:600">${o[1]}</b><span></span></button>`).join('')}</div></fieldset>`).join('');
+const card=p=>{const u=`https://www.instagram.com/${p[1]}/${p[2]}/`;return `<article class="card"><iframe src="${u}embed/" title="@${p[0]} ${p[6]}" loading="lazy" scrolling="no" allowfullscreen></iframe><h3><a href="${u}" target="_blank" rel="noopener">${p[6]}</a></h3>@${p[0]}<p class="nums">${p[7]}</p>${p[8]?`<p>${p[8]}</p>`:''}</article>`};
+const draw1=add=>{
+ const l=match();
+ document.querySelectorAll('#pick button').forEach(e=>{
+  const k=+e.dataset.k,v=e.dataset.v,n=match(k).filter(p=>has(p,k,v)).length;
+  e.setAttribute('aria-pressed',on[k]===v);e.querySelector('span').textContent=n;e.disabled=!n&&on[k]!==v;});
+ const names=sets.map(s=>s.o.find(o=>o[0]===on[s.k])?.[1]).filter(Boolean);
+ $('count').textContent=(names.length?names.join(' + '):'전체')+' '+l.length+'개';
+ $('reset').hidden=!names.length;
+ const lead=sets[0].o.find(o=>o[0]===on[3])?.[3]||'';$('lead').textContent=lead;$('lead').hidden=!lead;
+ if(add)$('cards').insertAdjacentHTML('beforeend',l.slice(shown-24,shown).map(card).join(''));
+ else $('cards').innerHTML=l.slice(0,shown).map(card).join('');
+ const left=l.length-shown;$('more').hidden=left<=0;$('more').textContent=Math.min(24,left)+'개 더 보기 (남은 '+left+'개)';
+};
+$('pick').onclick=e=>{const t=e.target.closest('button');if(!t)return;const k=t.dataset.k;on[k]=on[k]===t.dataset.v?'':t.dataset.v;shown=24;draw1()};
+$('reset').onclick=()=>{on[3]=on[4]=on[5]='';shown=24;draw1();$('pick').scrollIntoView({block:'start'})};
+$('more').onclick=()=>{shown+=24;draw1(true)};
+draw1();
+
+const cv=document.getElementById('dots');
+const draw=()=>{
+ const w=cv.clientWidth,h=cv.clientHeight,r=devicePixelRatio||1,c=cv.getContext('2d');
+ cv.width=w*r;cv.height=h*r;c.scale(r,r);
+ let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+ const cx=w/2,cy=h/2,rx=h*.52,ry=h*.47;
+ c.fillStyle='#e3b39b';c.beginPath();c.ellipse(cx,cy,rx,ry,0,0,7);c.fill();
+ c.fillStyle='#2b1f26';
+ for(let i=0;i<9000;i++){
+  const t=rnd()*Math.PI*2,q=Math.sqrt(rnd()),x=Math.cos(t)*q,y=Math.sin(t)*q,keep=rnd();
+  if(x<0&&keep>Math.max(.04,(q-.55)*2))continue;
+  c.beginPath();c.arc(cx+x*rx*.98,cy+y*ry*.98,h*.0042,0,7);c.fill();
+ }
+ c.fillStyle='#fff';c.fillRect(cx-1.5,cy-ry-10,3,ry*2+20);
+};
+const seen=new ResizeObserver(draw);seen.observe(cv);
+}
+</script>
+</body>
+</html>
