@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>로고와 팜플렛 모음</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#1d1a1a;font:16px/1.5 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+h1{font-size:clamp(24px,4vw,38px);line-height:1.2;margin:0;padding:20px 16px 10px}
+nav{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid #ddd9d5;display:flex;gap:6px;overflow-x:auto;padding:8px 16px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+button{font:inherit;font-weight:600;color:inherit;background:#efedea;border:0;border-radius:22px;min-height:44px;padding:0 16px;white-space:nowrap;cursor:pointer;flex:none}
+button[aria-pressed=true]{background:#1d1a1a;color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid #8b4a34;outline-offset:2px}
+[hidden]{display:none!important}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:26px 20px;padding:18px 16px 40px}
+iframe{display:block;width:100%;border:0;border-radius:8px;background:#efedea;aspect-ratio:404/316}
+.long iframe{aspect-ratio:auto;height:520px}
+h2{font-size:17px;line-height:1.35;margin:8px 0 0}
+p{margin:0;color:#625a5a;font-size:15px}
+a{color:inherit;text-underline-offset:3px}
+footer{padding:0 16px 40px;font-size:14px;color:#625a5a}
+@media(min-width:900px){h1,nav,main,footer{padding-left:4vw;padding-right:4vw}h1{padding-top:34px}}
+</style>
+</head>
+<body>
+<h1>로고와 팜플렛 모음</h1>
+<nav id="tabs" aria-label="종류"></nav>
+<div id="list"></div>
+<footer>그림을 누르면 원본에서 더 많은 사진을 볼 수 있어요. 로고와 디자인은 각 브랜드와 디자이너의 것입니다.</footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+// 숫자는 비핸스 작업, 영문 코드는 인스타 게시물, http는 일반 페이지
+const DATA={
+'로고':[
+['251890965','올람','두피 케어'],
+['240311531','THE ROOM','헤어살롱'],
+['189154955','BD','헤어살롱'],
+['259388915','아유엠 헤어','헤어살롱'],
+['182188291','하낭','뷰티샵'],
+['198230117','IAMME','헤어샵'],
+['253571481','부티다','붙임머리'],
+['134020309','Subin Hair','미용실'],
+['143916237','MEN’SPRO','남성 헤어살롱'],
+['165851553','IDA CLINIC','피부과'],
+['238433875','sowa','뷰티 브랜드'],
+['256496911','Lilis','뷰티 브랜드'],
+['242071023','QUIESSE','에스테틱 스파'],
+['166489649','피부미인의원','피부과'],
+['156741075','이로움한의원','한의원'],
+['195396133','닥터포헤어','두피·탈모 케어'],
+['209264491','XXX HAIR','미용실'],
+['198230097','A BEAUTY','뷰티샵'],
+['133138973','모레스트','탈모 브랜드'],
+['103612105','꼼므 에스테틱','에스테틱'],
+['117397815','MK Hair','헤어살롱'],
+['189267173','나루','눈썹·입술'],
+['179187613','Of Curls!','곱슬머리 케어'],
+['128426683','리필드','탈모 케어'],
+['259759183','CALÉA','해외 뷰티 브랜드'],
+['154819411','Soula','해외 뷰티샵']],
+'팜플렛':[
+['173968209','NEXT L ha','해외 헤어살롱, 3단'],
+['193034043','Spa Salon','해외 스파, 3단'],
+['179571351','Dorothea','해외 숍 가격표, 3단'],
+['178860909','BLISS','해외 뷰티샵, 3단'],
+['211623751','AAINA','해외 뷰티샵, 명함도 함께'],
+['159216769','닥터지','스킨케어'],
+['198799987','병원 홍보 팜플렛','병원, 3단'],
+['240549527','연수늘밝은안과','예약증'],
+['249082221','TASTY TRIP','디저트, 3단'],
+['146559549','우연히 웨스 앤더슨','전시'],
+['201625051','경주 여행','여행, 3단'],
+['201593649','포인핸드','입양문화센터, 3단']],
+'간판·명함':[
+['240311531','THE ROOM','헤어살롱 간판'],
+['253571481','부티다','붙임머리 간판'],
+['242071023','QUIESSE','에스테틱 외벽 로고'],
+['114070377','AU CALME','헤어살롱 벽 로고'],
+['219106523','시아로 피부과','명함과 봉투'],
+['211623751','AAINA','해외 뷰티샵 명함']],
+'두피문신 브랜드':[
+['255590267','두피문신 브랜드 디자인','해외'],
+['220297473','Your Scalp Clinic','해외'],
+['255279949','Scalpology','해외 광고판'],
+['https://asiadesignprize.com/exhibition/251440','점묘','국내, 명함과 포스터']],
+'두피문신 숍 인스타':[
+['Dd8VtDqPgKB','모든리','서울 홍대'],
+['DgxkbjHDjUK','온유','대구'],
+['DhPwqhzofC0','로엘','대구'],
+['DhFWEoCEfpF','다롬','서울 강남'],
+['DgXeTUeHZKS','트루닷','서울'],
+['DhNKEVtGPSU','톤드','서울 강남'],
+['CMCK356sg1B','르춤',''],
+['Dd8FxwmE5hz','럼플','대전'],
+['DhcpOV5NKgc','더스칼프','춘천'],
+['Dg7mAoChfGN','시크릿잉크','천안'],
+['C97zuXfTkZC','곤스칼프',''],
+['Cvnn_hLBcgL','노블레스','일산'],
+['DYmmdkIgcZH','도토리','부산'],
+['Dg9ny5TmFsS','숨','대구']]};
+const card=([k,n,w])=>{const b=/^\d+$/.test(k),h=k.startsWith('http'),
+ u=b?`https://www.behance.net/gallery/${k}/_`:h?k:`https://www.instagram.com/p/${k}/`,
+ s=b?`https://www.behance.net/embed/project/${k}?ilo0=1`:h?k:u+'embed/';
+ return `<article class="${b?'':'long'}"><iframe src="${s}" title="${n}" loading="lazy"${h?'':' scrolling="no"'} allowfullscreen></iframe><h2><a href="${u}" target="_blank" rel="noopener">${n}</a></h2><p>${w}</p></article>`};
+const names=Object.keys(DATA),made=[];
+const show=(i,top)=>{$('tabs').innerHTML=names.map((n,j)=>`<button type="button" data-i="${j}" aria-pressed="${j===i}">${n} ${DATA[n].length}</button>`).join('');
+ // 한 번 연 칸은 그대로 두어 다시 열 때 그림이 바로 보이게 한다
+ if(!made[i]){const m=made[i]=document.createElement('main');m.innerHTML=DATA[names[i]].map(card).join('');$('list').append(m)}
+ made.forEach((m,j)=>m.hidden=j!==i);
+ if(top){scrollTo(0,0);const b=$('tabs').children[i];b.scrollIntoView({inline:'center',block:'nearest'});b.focus({preventScroll:true})}};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i,true)});
+show(0);
+}
+</script>
+</body>
+</html>
