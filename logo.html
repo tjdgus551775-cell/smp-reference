@@ -21,7 +21,10 @@ iframe{display:block;width:100%;border:0;border-radius:8px;background:#efedea;as
 .long iframe{aspect-ratio:auto;height:520px}
 h2{font-size:17px;line-height:1.35;margin:8px 0 0}
 h2.g{grid-column:1/-1;font-size:21px;margin:14px 0 -8px}
-h2.g:first-child{margin-top:0}
+h2.g{scroll-margin-top:76px}
+.j{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 18px}
+.j button{background:none;padding:0;border-radius:4px;text-decoration:underline;text-underline-offset:4px;font-size:15px}
+.j+h2.g{margin-top:0}
 p{margin:0;color:#625a5a;font-size:15px}
 a{color:inherit;text-underline-offset:3px}
 footer{padding:0 16px 40px;font-size:14px;color:#625a5a}
@@ -38,6 +41,123 @@ footer{padding:0 16px 40px;font-size:14px;color:#625a5a}
 const $=i=>document.getElementById(i);
 // 숫자는 비핸스 작업, 영문 코드는 인스타 게시물, http는 일반 페이지, 글자만 있으면 묶음 제목
 const DATA={
+'국내 피드 디자인':[
+"두피문신 숍: 가격, 이벤트, 공지",
+["DhPx35ZNYeJ","@sichimi_smp","인천 · 시술 비용 인상 안내, 흰색과 하늘색"],
+["DgE5zGyFCLq","@re.forest_smp","대구 · 연말 이벤트 가격표"],
+["DbVe4FTs1u8","@tonde.studio","서울 강남 · 고객만족 안심제도 안내"],
+["DhAhEOPGHLo","@tonde.studio","서울 강남 · 외국인 고객 할인 안내"],
+["DJZfeArTgkY","@mong_scalp","서울 강남 · 수강 안내"],
+["DC9Tl2izoHz","@mong_scalp","서울 강남 · 사용하는 색소 소개"],
+["DhL86A3kwOV","@mong_scalp","서울 강남 · 연말 홍보"],
+["Dg_Rtr2HDit","@moharin.smp","서울 홍대 · 12월 예약 마감"],
+["DghOv69hDU1","@secretink_scalp","천안 · 휴무 안내"],
+["DgEogDks38P","@roel_smp","대구 · 위생 도구 안내"],
+["DH5zdpryNCO","@mofidence_smp","수원 광교 · 원장 소개와 이력"],
+"두피문신 숍: 질문, 정보, 후기",
+["DgtzMK9H5xY","@sichimi_smp","인천 · ‘두피문신이 1회에 15만원이라고요?’"],
+["Dgo9UINn6Tn","@sichimi_smp","인천 · 두피문신 숍 고르는 4가지 기준"],
+["DfyeDU_Hy4A","@sichimi_smp","인천 · ‘탈모에 나이는 없습니다’"],
+["Dgjoq5mH-lM","@sichimi_smp","인천 · 실제 후기 표지"],
+["DhfYydbGE-4","@tonde.studio","서울 강남 · 가르마문신 내돈내산 후기"],
+["DZozaOEETRC","@mook_smp","서울 강남 · ‘두피문신 시술을 고민중이라면’"],
+["DbYRtf-FMix","@mook_smp","서울 강남 · 메모지에 적은 듯한 글"],
+["Dgho0fMkwAP","@re.forest_smp","대구 · ‘겨울이 딱 좋은 이유’"],
+["DbC1vb-gYeb","@dupium_smp","청주 · ‘왜 더 풍성해 보일까요?’"],
+["DahF2yDDyJh","@moharin.smp","서울 홍대 · 상담 사진에 글자 두 줄"],
+["DgbXPJcDxq2","@moharin.smp","서울 홍대 · 고객이 보낸 문자 후기"],
+["DfyBQ8nEwnD","@mofidence_smp","수원 광교 · 후기 모음 표지"],
+["DhZqKHlmlql","@official.luss","서울 홍대 · 사진과 별점 후기"],
+["DMFAk70zmgM","@official.luss","서울 홍대 · 후기 여러 개를 한 장에"],
+"두피문신 숍: 브랜드 이미지",
+["Dg69FNLnwXA","@sichimi_smp","인천 · 은색 공간과 상호"],
+["Dhe3rbvM2QP","@tonde.studio","서울 강남 · 매장 사진과 영문"],
+["Cxk08pIrNe9","@mong_scalp","서울 강남 · 화보 느낌의 인물 사진"],
+["DbSlZMWhohK","@dupium_smp","청주 · 어두운 배경의 시술 사진"],
+["DH-ZtF1yXMT","@d_black_smp","서울 강남 · 세 칸으로 이어지는 배너의 한 칸"],
+["Cj0Ob-3Ju0E","@lecheum_smp","서울 강남 · 회색 배경과 상호"],
+["CjCpsGbpof8","@lecheum_smp","서울 강남 · 종이 위의 둥근 로고"],
+["CLZrDe1sp_7","@lecheum_smp","서울 강남 · 회색 벽 위의 로고"],
+"탈모·두피 관리",
+["DhZTpxGErph","@wt_methode_official","서울 강남 · 두피 정보, 연두색 강조"],
+["DhARxbIknaE","@wt_methode_official","서울 강남 · 헤드스파 정보"],
+["DgzTvKskrUu","@wt_methode_official","서울 강남 · 머리 감는 순서"],
+["DgROTJMkkZo","@wt_methode_official","서울 강남 · 두피 가려움 정보"],
+["DgG8AhdEk-N","@wt_methode_official","서울 강남 · 두피 칫솔과 스케일링"],
+["Df_gRpPkjRk","@wt_methode_official","서울 강남 · 비듬 샴푸 성분"],
+["DgY9zT9kpb6","@wt_methode_official","서울 강남 · 크리스마스 인사"],
+["DZoX3HKEsed","@wt_methode_official","서울 강남 · 제품 소개"],
+["DhO-FvmB3OI","@dr.morak","두피 관리센터 · 연말 할인"],
+["DhO86leh9dP","@dr.morak","두피 관리센터 · 새해 할인"],
+["DdmD0d_mHLd","@modi_hairplant","서울 논현 · 예약 방법, 초록 캐릭터"],
+["DdmD-h3mEgN","@modi_hairplant","서울 논현 · 원장 소개"],
+["DhEkDe6MaXl","@hairo_daegu_official","대구 · 휴진 안내"],
+["DgrheZKMCti","@hairo_daegu_official","대구 · 프로그램 개편 안내"],
+["DYv_Mg-Dxbo","@momentum_hairline","서울 선릉 · 휴진 안내, 보라색"],
+["C7QLifuvY3V","@moaihair","서울 선릉 · 2주년 이벤트"],
+["DJJRHvEyyfO","@haesol.busan_sm","부산 서면 · 원장 소개"],
+["DJLn4KrSHEc","@haesol.busan_sm","부산 서면 · 사례 모음 표지"],
+["DeLtLgjoIEX","@headspa_k_official","헤드스파 · 창업 모집"],
+["Ddn0E9ToiKB","@headspa_k_official","헤드스파 · 가맹점 모집"],
+["DV-3IMaj4fS","@lumio_hair","헤어케어 · 물속 제품 사진"],
+["DR9s_aoj8mM","@lumio_hair","헤어케어 · 인물 사진에 영문 한 줄"],
+["DRZhwEGD6X9","@lumio_hair","헤어케어 · 흑백 사진과 작은 카드"],
+"반영구·미용실·에스테틱",
+["DahrRYoSO6n","@moohwa.studio","남양주 다산 · 시술 메뉴"],
+["DfXWJe9h8Ra","@moohwa.studio","남양주 다산 · 연말 이벤트"],
+["DUslIAgkjte","@brow_pepe","부산 · 수강 공지"],
+["DScrsCNARl_","@brow_pepe","부산 · 예약 마감"],
+["DLhrWzUBTFU","@brow_pepe","부산 · 공지 표지"],
+["DKrazNDvhZJ","@brow_chae","서울 홍대 · 꽃 사진과 상호"],
+["DHyP1F_vgKl","@brow_chae","서울 홍대 · 여백이 많은 공지"],
+["DK4K64Rvmob","@brow_chae","서울 홍대 · 문자 후기"],
+["DOFbKopD3JA","@sh_labelle","서울 강남 · 종이 질감에 영문 문구"],
+["DcQpBA2MwVn","@sh_labelle","서울 강남 · 흐린 꽃 사진"],
+["DhQYWo8S23R","@aarkin_official","서울 홍대 미용실 · 크리스마스 이벤트"],
+["DdqkUI5ypBE","@aarkin_official","서울 홍대 미용실 · 손글씨 휴무 안내"],
+["DdEiV4jEtVG","@aarkin_official","서울 홍대 미용실 · 추석 휴무"],
+["DdGtp-0Svri","@aarkin_official","서울 홍대 미용실 · 직원 모집"],
+["DXD1EUdmUWR","@ra_.spa","성남 판교 · 매장 사진과 상호"],
+"피부과·성형외과",
+["DLHzjFAR9xk","@nestclinic_official","서울 강남 · 베이지 배경 인물과 영문"],
+["Dgt8rsHk65d","@nestclinic_official","서울 강남 · 손 시술 소개"],
+["Dgt8c2Tk_2v","@nestclinic_official","서울 강남 · ‘손 노화가 걱정되시나요?’"],
+["DhO-hB9kzEl","@nestclinic_official","서울 강남 · 크리스마스 인사, 남색과 금색"],
+["DhevGmbyVyd","@onlif_beauty","서울 강남 · 1월 진료 일정"],
+["DgWWQMgkjAK","@onlif_beauty","서울 강남 · 12월 진료 일정"],
+["Dd5JJM0kv5P","@onlif_beauty","서울 강남 · 10월 할인"],
+["Dgg9Z7DR-4e","@min.clinic","서울 청담 · 시술 소개, 분홍색"],
+["DgLtv58ozBc","@min.clinic","서울 청담 · 질문형 제목"],
+["Df9TNd-Rwx5","@min.clinic","서울 청담 · 크리스마스 이벤트"],
+["DeJZYs2z8zD","@min.clinic","서울 청담 · 효과 네 가지를 원으로"],
+["DgYdojEkpTn","@thankyouclinic_official","서울 신논현 · 연말 할인"],
+["DcryYaeEkrO","@thankyouclinic_official","서울 신논현 · 9월 할인"],
+["DfZKZsqEqw9","@thankyouclinic_official","서울 신논현 · 특가 이벤트"],
+"디자이너가 만든 병원·뷰티 피드",
+["136039475","인스타 6분할","성형외과, 여섯 칸으로 이어지는 피드"],
+["136039179","인스타 3분할","남자 코성형, 세 칸으로 이어지는 피드"],
+["159458595","성형 인스타 이미지","빨강 피드"],
+["208812617","노엘의원","성형외과 카드뉴스"],
+["254718839","성형외과 표지 이미지","코 사진과 큰 글자"],
+["252306687","저스트 성형외과","블로그 이미지"],
+["179789967","병원 카드뉴스","파랑 카드 모음"],
+["185722219","한의원 카드뉴스","파랑 배경과 손글씨"],
+["116419177","병원 블로그 이미지","베이지 배경과 인물"],
+["92867475","아르떼 클리닉","이벤트 이미지"],
+["132895645","뷰티 카드뉴스","빨강과 회색 카드"],
+["252420495","두피 스케일링 헤어팩","초록 배경 제품 피드"],
+["252419977","위벨","염색 제품 피드"],
+["252420145","두피 스케일러","바다 배경 제품 피드"],
+["260149039","웨이크메이크","분홍 화장품 피드"],
+["183744967","향수 소개","가을 사진과 큰 영문"],
+["228834201","티끌림","차 브랜드, 여백이 많은 피드"],
+["226089399","SNS 콘텐츠 모음","어두운 배경의 여러 게시물"],
+["254436313","피부과 시술.zip","피부과, 직장인 대상 시술 카드뉴스"],
+["224884897","뷰앤비클럽","할인 이벤트 카드뉴스"],
+["221810425","코성형 클리닉","일본어 카드뉴스"],
+["216213753","쌍꺼풀 종류 안내","세 칸으로 이어지는 피드 이미지"],
+["254876965","그레이스룸","브랜드 피드와 상세페이지"],
+["197520831","하킷","화장품 피드와 배너"]],
 '두피문신 숍 피드':[
 ["CMCK356sg1B","@lecheum_smp","서울 강남 · 종이 질감 배경에 사진 두 장"],
 ["Dg9ny5TmFsS","@soom__smp","대구 · 흰 여백에 상호만 넣은 카드"],
@@ -80,14 +200,7 @@ const DATA={
 ["DgjUOJaBdbP","@hapu.smp","서울 강동 · 30대 여성 가르마, 겹친 사진과 설명"],
 ["DYmmdkIgcZH","@dotori_smp","부산 · 여성 가르마 9회차, 노란 로고"],
 ["DhLDUpiyrJz","@d_black_smp","서울 강남 · 여성 가르마, 가운데 로고"]],
-'피드 디자인':[
-"국내 병원·뷰티",
-["254436313","피부과 시술.zip","피부과, 직장인 대상 시술 카드뉴스"],
-["224884897","뷰앤비클럽","할인 이벤트 카드뉴스"],
-["221810425","코성형 클리닉","일본어 카드뉴스"],
-["216213753","쌍꺼풀 종류 안내","세 칸으로 이어지는 피드 이미지"],
-["254876965","그레이스룸","브랜드 피드와 상세페이지"],
-["197520831","하킷","화장품 피드와 배너"],
+'해외 피드 디자인':[
 "해외 두피문신·모발이식·탈모",
 ["195490161","Novosmp","두피문신, 피드 전체 구성"],
 ["237716021","SMP Micropigmentation","두피문신 홍보 이미지"],
@@ -261,10 +374,11 @@ const io=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target
 const names=Object.keys(DATA),made=[];
 const show=(i,top)=>{$('tabs').innerHTML=names.map((n,j)=>`<button type="button" data-i="${j}" aria-pressed="${j===i}">${n} ${DATA[n].filter(Array.isArray).length}</button>`).join('');
  // 한 번 연 칸은 그대로 두어 다시 열 때 그림이 바로 보이게 한다
- if(!made[i]){const m=made[i]=document.createElement('main');m.innerHTML=DATA[names[i]].map(card).join('');$('list').append(m);m.querySelectorAll('iframe').forEach(f=>io.observe(f))}
+ if(!made[i]){const m=made[i]=document.createElement('main');const g=DATA[names[i]].filter(x=>!Array.isArray(x));m.innerHTML=(g.length>1?`<div class="j">${g.map((x,k)=>`<button type="button" data-g="${k}">${x}</button>`).join('')}</div>`:'')+DATA[names[i]].map(card).join('');$('list').append(m);m.querySelectorAll('iframe').forEach(f=>io.observe(f))}
  made.forEach((m,j)=>m.hidden=j!==i);
  if(top){scrollTo(0,0);const b=$('tabs').children[i];b.scrollIntoView({inline:'center',block:'nearest'});b.focus({preventScroll:true})}};
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i,true)});
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)b.closest('main').querySelectorAll('h2.g')[b.dataset.g].scrollIntoView()});
 show(0);
 }
 </script>
