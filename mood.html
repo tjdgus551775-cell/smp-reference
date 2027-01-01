@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>쿨 글래스 레퍼런스</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond&family=Cormorant+SC&family=Jost:wght@500&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f5f5f7;color:#2c2c2e;font:16px/1.55 "Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1{font-size:clamp(24px,4vw,38px);font-weight:600;line-height:1.2;margin:0;padding:20px 16px 10px}
+nav{position:sticky;top:0;z-index:2;background:#f5f5f7;display:flex;gap:6px;overflow-x:auto;padding:8px 16px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+button{font:inherit;font-weight:600;color:inherit;background:#e4e4e8;border:0;border-radius:22px;min-height:44px;padding:0 16px;white-space:nowrap;cursor:pointer;flex:none}
+button[aria-pressed=true]{background:#2c2c2e;color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid #7e807d;outline-offset:2px}
+[hidden]{display:none!important}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:26px 20px;padding:14px 16px 40px}
+main.ph{grid-template-columns:repeat(auto-fill,minmax(min(230px,46%),1fr));gap:18px 12px}
+h2{font-size:16px;font-weight:600;line-height:1.35;margin:8px 0 0}
+h2.g{grid-column:1/-1;font-size:21px;margin:14px 0 -4px;scroll-margin-top:72px}
+.j{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 18px}
+.j button{background:none;padding:0;border-radius:4px;text-decoration:underline;text-underline-offset:4px;font-size:15px}
+p{margin:0;font-size:14px;opacity:.8}
+.i{grid-column:1/-1;max-width:860px;font-size:16px;opacity:1}
+a{color:inherit;text-underline-offset:3px}
+iframe,.ph img{display:block;width:100%;border:0;border-radius:6px;background:#ececef}
+.ph img{aspect-ratio:4/5;object-fit:cover}
+.ph article h2{font-size:15px}
+.ig{container-type:inline-size}
+.ig iframe{height:calc(125cqw + 56px)}
+.be iframe{aspect-ratio:404/316}
+.f{align-self:start}
+.f a{text-decoration-thickness:1px;text-underline-offset:6px}
+.f span{display:block;font-size:44px;line-height:1.25}
+footer{padding:0 16px 40px;font-size:14px}
+@media(min-width:900px){h1,nav,main,footer{padding-left:4vw;padding-right:4vw}h1{padding-top:34px}}
+</style>
+</head>
+<body>
+<h1>쿨 글래스 레퍼런스</h1>
+<nav id="tabs" aria-label="항목"></nav>
+<div id="list"></div>
+<footer>사진과 디자인은 각 작가와 브랜드의 것입니다. <a href="logo.html">로고와 인스타 피드 모음</a> · <a href="prep.html">오픈 준비 자료</a> · <a href="./">비포·애프터 220개</a></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const a=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const INFO={
+'1 사진':'모두 상업용으로 무료인 사진이에요. 피드 비율(4:5)로 잘라 보여 주고, 누르면 원본을 받는 페이지가 열려요.',
+'2 피드':'색과 분위기를 참고하는 자료예요. 사진을 가져다 쓰면 안 돼요.',
+'3 브랜드':'누르면 Behance에서 전체 작업이 열려요. 제작자가 생성 AI를 썼다고 적은 작업은 뺐어요.',
+'4 글꼴과 배치':'글꼴 네 가지는 모두 상업용으로 무료예요.'
+};
+// 글자만: 묶음 제목 / p: Unsplash 사진 / i: 인스타 게시물 / b: Behance 작업 / f: 글꼴
+const DATA={
+'1 사진':[
+"유리와 햇빛",
+["p","lAyaGmdWfzI","photo-1786550653962-7efa6edd983e","유리를 지난 빛 무늬","Sina Gulder"],
+["p","X5PwByhWJzI","photo-1773266694614-887bd5527064","투명한 유리잔","Giorgio Trovato"],
+["p","UmSPH3MSuHQ","photo-1773266694556-f78542caecb1","유리와 빛의 면","Giorgio Trovato"],
+["p","C6sxSzPUjss","photo-1582143434535-eba55a806718","투명 렌즈","Lensabl"],
+["p","rCzy18K9hq0","photo-1614887065001-06c958a7cddd","유리잔과 그림자","Giorgio Trovato"],
+["p","Y7i_LU1L-Jo","photo-1608322368442-2db3b4090724","긴 그림자","Vladimir Gladkov"],
+["p","detLaWkM4vM","photo-1746462249021-6acf7ef66797","무늬 잔의 그림자","Ka Lee Lip"],
+["p","QLhbqCx_YdM","photo-1551497406-3e4e11919f7a","회색 바탕의 잔","Raul Angel"],
+["p","qnimrVr_BVc","photo-1612392549279-a2ed2ca5f3e7","얼음과 유리","Giorgio Trovato"],
+["p","BOj14eSZBKQ","photo-1740399853749-91b3990d7407","푸른 빛 유리컵","Kim Escalona"],
+["p","8J23GCsJsmE","photo-1560242673-f0f6e4b3c4a5","파란 그늘의 물잔","Olia Bondarenko"],
+["p","vSJpXjUzXPA","photo-1596213412153-4cfefe362001","크리스털과 빛","Evie S."],
+["p","8HMjCVQZycQ","photo-1599070638835-e38dcfa8e514","대각선 그림자","Isabela Kronemberger"],
+["p","UTMWtHG_HPc","photo-1709058322721-787c8b19be6c","유리 모서리","Jorgen Hendriksen"],
+["p","mwINQsW2KJs","photo-1506543730435-e2c1d4553a84","유리병과 잎","Alex Lvrs"],
+"유리 질감",
+["p","MYyUNosy7t4","photo-1669407845249-662c540af4e2","물결 유리","Mikhail Mamaev"],
+["p","ut_hymJ_2uA","photo-1607355298884-7663019fa61e","무늬 유리","bady abbas"],
+["p","qIokafWyXUg","photo-1695624825850-f5307b0006ab","흐린 유리벽","Declan Sun"],
+["p","dPXxs1fzgiA","photo-1777018480638-5fbfa7816785","유리 블록","Hanseul Kim"],
+["p","49XhqDbKWOc","photo-1757837595378-18db712eaa9a","둥근 유리벽","Declan Sun"],
+["p","NCgVPEl14Y0","photo-1760570403181-1e9062e4bdf5","은빛 물방울","Buddy AN"],
+["p","YL594-xoGvA","photo-1712435779831-52550a820e40","맑은 물방울","Wesley Tingey"],
+["p","WwgxLGLq1kk","photo-1632107140071-c8dc47bcc62b","짙은 물방울","Dmitry Tomashek"],
+"윤슬과 물",
+["p","2mKYEVGA4jE","photo-1517384084767-6bc118943770","맑은 물의 빛","Marissa Rodriguez"],
+["p","SEo36R0QV9Q","photo-1587276548285-81f6152dc428","물속 빛 그물","Corina Rainer"],
+["p","sgAJJhZGUdY","photo-1694530962888-601f0782307a","퍼지는 물결","Gina Rivera"],
+["p","Zo6KoEAVF_k","photo-1621685474063-40b5904d330c","얇은 물결","Jo Szczepanska"],
+["p","UeBFFAPwuj8","photo-1556010656-e60700d4c0d5","떨어지는 물방울","César Couto"],
+["p","A3jNBVsevhI","photo-1699869240709-b4f0c45bfd7c","잔잔한 물","Javier Virues-Ortega"],
+["p","nfvsn5_1pys","photo-1708181659790-d618077190a1","윤슬","IRa Kang"],
+["p","kfW40IIzfmY","photo-1661346903103-248ed511edcc","짙은 바다","Andreas Rasmussen"],
+["p","CMosZWsrIoc","photo-1713545733072-5e1bc765741f","금 간 얼음","Abby Santurbane"],
+["p","dsNSBoNGCRs","photo-1475156366402-ffdc49dd371f","눈 결정","Kelly Sikkema"],
+"플라스터 벽",
+["p","amiXH5ithAA","photo-1538994426593-a1fc62edcbb4","거친 플라스터","Steve A Johnson"],
+["p","YS0YJLU_h2k","photo-1548685913-fe6678babe8d","하얀 플라스터","Steve A Johnson"],
+["p","-odUkx8C2gg","photo-1550895030-823330fc2551","물결무늬 벽","H&CO"],
+["p","5ZWYnLSkASM","photo-1634925150151-a1b55c01442d","긁은 자국","Oleg Stepanov"],
+["p","Md6_qA-BMis","photo-1560780552-ba54683cb263","바랜 회색 벽","Alex Lvrs"],
+["p","HfUB5T21qrk","photo-1787541519077-df9f00ba309b","회색 벽","FAISAL AHMED"],
+["p","FPrniQ84dEk","photo-1573828718637-233537e3b9e2","거의 흰 벽","Sincerely Media"],
+"빛, 그림자, 천",
+["p","Tc_4PdN-Fq0","photo-1600172454284-934feca24ccd","잎 그림자","Milad Fakurian"],
+["p","yg-nrRoZcw0","photo-1600328604921-300918f36018","커튼과 바닥 빛","Glen Ardi"],
+["p","4pxBik5ewx0","photo-1570747408017-38b4c5959378","하얀 벽의 빛","Brunxs"],
+["p","X8sWlFdQElQ","photo-1633145114292-9399e99c5f01","창문 그림자","H&CO"],
+["p","dwySHxLsofc","photo-1615412781055-09bc2fca6c73","벽에 드는 빛","Brands&People"],
+["p","Pf_WpDo7vZM","photo-1646060542237-3703c30d2f7d","하얀 천","Sandra Filipe"],
+["p","rHVLapr8nZY","photo-1582996696437-af5893741a05","천에 비친 꽃","Maria Ionova"]
+],
+'2 피드':[
+"맑고 차가운 두피문신 피드",
+["i","DK8ugsgP5ci","@pino_scalp_smp","하남 피노 · 얼음 같은 질감에 짧은 글"],
+["i","DebbD8UCS7S","@baekhae_smp","백해 · 옅은 바다"],
+["i","DehdvJbyZJH","@rowoon_smp","로운 · 회색 물결"],
+["i","DhFNCLnBpvr","@omdot.smp","천안 옴도트 · 유리와 스틸 가구"],
+["i","Dg69FNLnwXA","@sichimi_smp","시치미 · 은색 공간에 메뉴"],
+["i","DWolZhgDzYe","@viv.smp","비브 · 회색 바탕에 돌 두 개"],
+["i","C6Dqi1nSs5L","@ejae.smp","이재 · 물잔과 은반지"],
+["i","DehdirSyV6O","@rowoon_smp","로운 · 전시장 같은 여백"],
+["i","Cj0Ob-3Ju0E","@lecheum_smp","르채움 · 회색 벽과 이름"],
+["i","Ciwa8HSpjv7","@lecheum_smp","르채움 · 하얀 공간"],
+["i","CpXSTvfJpFA","@rebuild_scalp","광명 리빌드 · 금속판 간판"],
+"유리, 물, 은",
+["i","DB0nkoYTa9x","@mowani.glass","모와니글라스 · 유리와 그림자"],
+["i","C63pKzqP8VR","@mowani.glass","모와니글라스 · 작은 유리에 빛"],
+["i","DPNWTw5DwTi","@_ko_sae_glass","고새 · 하늘에 비춘 유리"],
+["i","DIkr86BJB1-","@_ko_sae_glass","고새 · 흐르는 유리"],
+["i","Df2Rqh4E_8v","@glass71","아라공방 · 얇은 유리잔"],
+["i","Dhh_iw8xjmz","@senseofsight_","센스오브사이트 · 은반지 하나"],
+["i","DhkJLzRxFEb","@senseofsight_","센스오브사이트 · 흑백 손"],
+["i","Dhh_w_-RR52","@senseofsight_","센스오브사이트 · 머리와 귀"],
+["i","DV-3IMaj4fS","@lumio_hair","루미오 · 물속의 두피 세럼"],
+["i","DUVUXvZjwe2","@lumio_hair","루미오 · 회색 인물 사진"],
+["i","DScbf23D2rO","@lumio_hair","루미오 · 은회색으로 통일한 아홉 칸"],
+["i","DgrqLleH9qP","@lowclassic_seoul","로우클래식 · 은색 장식"],
+["i","DhU4Zrck8ZB","@hince_official","힌스 · 은색 제품만 모은 트리"],
+["i","DhT7mkikyb1","@torriden_official","토리든 · 푸른 바탕의 유리병"],
+"예약과 공지",
+["i","DTCphbrCQ-x","@yooni.dot_smp","유니도트 · 흰 바탕에 세리프 두 줄"],
+["i","DDjiUnEyW0b","@dua_smp","두아 · 은빛 바탕의 1월 예약"],
+["i","C6LIatuyAc1","@ejae.smp","이재 · 은색 핀과 5월"],
+["i","DhnLf5ATR3n","@weu.smp","위유 · 종이 질감의 새해 인사"],
+["i","DhSaLzWgVPZ","@novea_smp","노베아 · 예약 마감"],
+["i","DgfBmEeiCig","@avenew_smp","에이브뉴 · 공지"],
+"구도만 참고",
+["i","Dggat63pknj","@onyu.smp","대구 온유 · 유리에 비친 빛. 색이 노란 편"],
+["i","DgxkdrXju70","@onyu.smp","대구 온유 · ‘유리빛처럼 맑게’라는 글과 함께 올림"]
+],
+'3 브랜드':[
+"유리와 물",
+["b","248673497","TERACELL","서울 tince. studio · 유리 기구와 물방울로 찍은 화장품"],
+["b","167662275","MBW 성형외과","서울 · 물방울 로고와 하얀 안내물"],
+["b","257704637","KYYB","서울 PEWPEW STUDIO · 물과 빛 속의 세럼"],
+"하얀 바탕, 얇은 글자",
+["b","256341989","Be-Ready","서울 STUDIO HOU · 헤어 제품"],
+["b","213270851","Kurved","서울 · 옅은 파랑을 섞은 화장품"],
+["b","244761233","BESTIAN","서울 · 회색과 흰색으로 맞춘 화장품"],
+["b","259674289","SKINZIP","서울 GB Lee · 선이 열린 로고"],
+["b","179978851","메르온데","DAON KIM · 투명한 향수병과 라벨"]
+],
+'4 글꼴과 배치':[
+"글꼴",
+["f","https://fonts.google.com/specimen/Cormorant+SC","Cormorant SC","'Cormorant SC'","영문 제목"],
+["f","https://fonts.google.com/specimen/Cormorant+Garamond","Cormorant Garamond","'Cormorant Garamond'","영문 문장"],
+["f","https://fonts.google.com/specimen/Jost","Jost Medium","Jost","로고"],
+["f","https://github.com/orioncactus/pretendard","프리텐다드","'Pretendard Variable'","한글"],
+"글자를 양끝이나 구석에",
+["i","DhaMeVjhHjr","@omdot.smp","천안 옴도트 · 왼쪽, 가운데, 오른쪽에 한 단어씩"],
+["i","DfWdus1B9Ia","@omdot.smp","천안 옴도트 · 아래에 작은 글자 세 개"],
+["i","Deba_HpCRKe","@baekhae_smp","백해 · 왼쪽 위와 오른쪽 아래"],
+["i","DdwNeWNEhws","@rowoon_smp","로운 · 왼쪽 위아래에 이름"],
+["b","251698113","MINUTES STUDIO","서울 · 회색 바탕에 작게 흩어 놓은 글자"],
+"짧은 글과 여백",
+["i","DhMvfjCSeg_","@pino_scalp_smp","하남 피노 · 가운데 두 줄"],
+["i","Dhid2sNhYd0","@pino_scalp_smp","하남 피노 · 가운데 한 줄"],
+["b","254893035","SOLA","우크라이나 Yuliia Holovchenko · 바다 사진 위의 얇고 큰 글자"],
+"얇은 세리프",
+["i","DhaNJmyhvvh","@omdot.smp","천안 옴도트 · 전후 사진 사이 한 줄"],
+["i","DgtoDgikTkL","@ofy_vin_smp","한남동 영빈 · 한글 세리프 제목"],
+["i","DfMI2lBSbcQ","@saenan.smp","구로 새난 · 유리와 흘림 글씨"],
+["b","189146961","flat","서울 Yeongmin Ko · 유리창 위의 세리프 로고"],
+["b","28579883","Cormorant","스위스 Christian Thalmann · 글꼴을 만든 사람이 올린 견본"]
+]
+};
+const card=x=>{if(typeof x==='string')return `<h2 class="g">${x}</h2>`;const [t,k,n,w,z]=x;
+ if(t==='p'){const u=`https://unsplash.com/photos/${k}`,s=v=>`https://images.unsplash.com/${n}?w=${v}&h=${v*1.25}&fit=crop&q=75&auto=format`;return `<article><a href="${u}" target="_blank" rel="noopener"><img loading="lazy" src="${s(480)}" srcset="${s(480)} 480w,${s(800)} 800w" sizes="(min-width:600px) 260px,46vw" alt="${w}"></a><h2>${w}</h2><p>${z}</p></article>`}
+ if(t==='f')return `<article class="f"><h2>${a(k,`<span style="font-family:${w}${n.startsWith('Jost')?';font-weight:500':n.startsWith('C')?';font-weight:400':''}">${n}</span>`)}</h2><p>${z}</p></article>`;
+ const u=t==='i'?`https://www.instagram.com/p/${k}/`:`https://www.behance.net/gallery/${k}/x`;
+ return `<article class="${t==='i'?'ig':'be'}"><iframe data-src="${t==='i'?u+'embed/':`https://www.behance.net/embed/project/${k}?ilo0=1`}" title="${n}" scrolling="no" allowfullscreen></iframe><h2>${a(u,n)}</h2><p>${w}</p></article>`};
+// 화면에 가까운 그림부터 불러온다
+const io=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.src=e.target.dataset.src;io.unobserve(e.target)}}),{rootMargin:"500px"});
+const names=Object.keys(DATA),made=[];
+const show=(i,top)=>{$('tabs').innerHTML=names.map((n,j)=>`<button type="button" data-i="${j}" aria-pressed="${j===i}">${n}</button>`).join('');
+ // 한 번 연 칸은 그대로 두어 다시 열 때 그림이 바로 보이게 한다
+ if(!made[i]){const m=made[i]=document.createElement('main');if(!i)m.className='ph';const g=DATA[names[i]].filter(x=>!Array.isArray(x));m.innerHTML=`<p class="i">${INFO[names[i]]}</p><div class="j">${g.map((x,k)=>`<button type="button" data-g="${k}">${x}</button>`).join('')}</div>`+DATA[names[i]].map(card).join('');$('list').append(m);m.querySelectorAll('iframe').forEach(f=>io.observe(f))}
+ made.forEach((m,j)=>m.hidden=j!==i);
+ const b=$('tabs').children[i];$('tabs').scrollLeft=b.offsetLeft-(innerWidth-b.offsetWidth)/2;
+ if(top){history.replaceState(null,'','#'+names[i][0]);scrollTo(0,0);b.focus({preventScroll:true})}};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i,true)});
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)b.closest('main').querySelectorAll('h2.g')[b.dataset.g].scrollIntoView()});
+show(Math.max(0,names.findIndex(n=>n[0]===location.hash.slice(1))));
+}
+</script>
+</body>
+</html>
